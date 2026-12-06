@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- MiniSatFdir project with F Prime v4.4.2 pinned as a submodule.
+- MiniSat native Linux deployment using standard framework services.
+- Make targets and CI for reproducible setup and builds.
+- Architecture sketch, requirements register, framework decision record, and
+  contributor and agent conventions.

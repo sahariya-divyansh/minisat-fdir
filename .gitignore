@@ -44,11 +44,10 @@
 cmake-build-*/
 
 # CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/install_manifest.txt
 compile_commands.json
 
 # Temporary files
@@ -66,3 +65,18 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# F Prime and Python
+build-artifacts-*/
+build-fprime-automatic-*/
+.venv/
+__pycache__/
+*.py[cod]
+logs/
+.pytest_cache/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
