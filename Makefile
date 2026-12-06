@@ -56,7 +56,7 @@ analytics-setup:
 	.venv/bin/python -m pip install --no-deps -e analytics
 
 analytics-test:
-	python3 -m pytest analytics/tests -q
+	python3 -m pytest analytics/tests -q -p no:cacheprovider
 
 analytics-lint:
 	ruff check analytics/src analytics/tests scripts
