@@ -7,6 +7,10 @@ module MiniSatFdir {
         sync input port illumination: Illumination
         @ sync input port heat interface
         sync input port heat: HeatInput
+        @ Inject a test temperature spike
+        sync input port thermalFault: ThermalFault
+        @ Report battery temperature to the mode controller
+        output port thermalState: ThermalState
         @ Model configuration; units in the SDD
         param TimeStepSeconds: F64 default 60.0
         @ Model configuration; units in the SDD

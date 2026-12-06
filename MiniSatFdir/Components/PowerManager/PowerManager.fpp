@@ -7,8 +7,16 @@ module MiniSatFdir {
         async input port illumination: Illumination
         @ async input port shedLoads interface
         async input port shedLoads: ShedLoads
+        @ Set one switchable load from the mode controller
+        async input port setLoad: LoadControl
+        @ Fault injection input for drain and solar degradation
+        async input port powerFault: PowerFault
+        @ Test-only battery state override
+        async input port batteryOverride: BatteryStateOverride
         @ Publish electrical load for thermal heating
         output port heat: HeatInput
+        @ Report battery state to the mode controller
+        output port powerState: PowerState
         @ Ground control
         async command SET_LOAD(load: U32, enabled: bool)
         @ Model configuration; units in the SDD

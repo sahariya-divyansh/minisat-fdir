@@ -80,9 +80,21 @@ namespace MiniSatFdir {
       this->component.get_illumination_InputPort(0)
     );
 
+    this->connect_to_thermalFault(
+      0,
+      this->component.get_thermalFault_InputPort(0)
+    );
+
     this->connect_to_tick(
       0,
       this->component.get_tick_InputPort(0)
+    );
+
+    // Connect typed output ports
+
+    this->component.set_thermalState_OutputPort(
+      0,
+      this->get_from_thermalState(0)
     );
   }
 

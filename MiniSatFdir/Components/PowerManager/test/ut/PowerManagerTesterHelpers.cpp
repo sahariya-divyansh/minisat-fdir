@@ -70,9 +70,24 @@ namespace MiniSatFdir {
 
     // Connect typed input ports
 
+    this->connect_to_batteryOverride(
+      0,
+      this->component.get_batteryOverride_InputPort(0)
+    );
+
     this->connect_to_illumination(
       0,
       this->component.get_illumination_InputPort(0)
+    );
+
+    this->connect_to_powerFault(
+      0,
+      this->component.get_powerFault_InputPort(0)
+    );
+
+    this->connect_to_setLoad(
+      0,
+      this->component.get_setLoad_InputPort(0)
     );
 
     this->connect_to_shedLoads(
@@ -90,6 +105,11 @@ namespace MiniSatFdir {
     this->component.set_heat_OutputPort(
       0,
       this->get_from_heat(0)
+    );
+
+    this->component.set_powerState_OutputPort(
+      0,
+      this->get_from_powerState(0)
     );
   }
 

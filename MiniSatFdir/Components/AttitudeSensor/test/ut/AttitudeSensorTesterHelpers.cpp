@@ -70,9 +70,21 @@ namespace MiniSatFdir {
 
     // Connect typed input ports
 
+    this->connect_to_attitudeFault(
+      0,
+      this->component.get_attitudeFault_InputPort(0)
+    );
+
     this->connect_to_tick(
       0,
       this->component.get_tick_InputPort(0)
+    );
+
+    // Connect typed output ports
+
+    this->component.set_attitudeState_OutputPort(
+      0,
+      this->get_from_attitudeState(0)
     );
   }
 

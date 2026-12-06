@@ -19,7 +19,10 @@ net power removes `-net / DischargeEfficiency * TimeStepSeconds / 3600` Wh.
 `SET_LOAD` uses load 0 for payload and 1 for radio; other values receive a
 validation error. `shedLoads` disables both switchable loads. Threshold counters
 reset when SoC rises above the corresponding threshold.
+The test-only battery drain adds to electrical load but is outside the battery
+enclosure, so the heat port reports bus loads without that injected drain.
 
 ## Verification
 
-Requirement MSAT-PWR-001 is covered by the component GTest harness. The deployment topology will connect the ports in the next integration step.
+Requirement MSAT-PWR-001 is covered by the component GTest harness and the
+deployment topology connects its state and control ports.

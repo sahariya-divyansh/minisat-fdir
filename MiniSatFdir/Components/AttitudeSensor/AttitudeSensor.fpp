@@ -3,6 +3,10 @@ module MiniSatFdir {
     active component AttitudeSensor {
         @ async input port tick interface
         async input port tick: Svc.Sched
+        @ Inject a test tumbling rate
+        async input port attitudeFault: AttitudeFault
+        @ Report angular rate to the mode controller
+        output port attitudeState: AttitudeState
         @ Ground control
         async command SET_TUMBLING(enabled: bool)
         @ Model configuration; units in the SDD
