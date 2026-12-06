@@ -25,6 +25,8 @@ At default settings a scheduler tick advances 60 simulated seconds, so a
 92-minute orbit takes 92 wall seconds at 1 Hz. The environment acceleration and
 power/thermal step parameters must remain aligned when wired. ThermalManager
 is passive because synchronous calls suffice for its short calculation.
+The [subsystem behavior reference](subsystems.md) lists commands, telemetry,
+events, and links to each component's parameter SDD.
 
 ## Future integration
 

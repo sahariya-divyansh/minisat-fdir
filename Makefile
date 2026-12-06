@@ -13,7 +13,7 @@ help:
 	  'setup     Initialize submodules and install dependencies in .venv' \
 	  'generate  Generate the native MiniSat build' \
 	  'build     Generate and compile MiniSat (JOBS=4 by default)' \
-	  'test      Run baseline validation' \
+	  'test      Run component and deployment validation' \
 	  'unit-test Build and run mission component GTest suites' \
 	  'run       Launch MiniSat with the GDS at http://localhost:5000' \
 	  'clean     Remove deployment build outputs' \

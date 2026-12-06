@@ -52,6 +52,7 @@ namespace MiniSatFdir {
       //! Behavioral tests
       void chargeAndDischarge();
       void socBounds();
+      void invalidLoadAndEmptyBattery();
       void debounceAndShed();
 
     private:

@@ -48,6 +48,15 @@ void PowerManagerTester::socBounds() {
     EXPECT_LE(tlmHistory_BatterySoC->at(0).arg, 100.0);
     EXPECT_GE(tlmHistory_BatterySoC->at(0).arg, 0.0);
 }
+void PowerManagerTester::invalidLoadAndEmptyBattery() {
+    paramSet_InitialSoC(-20.0, Fw::ParamValid::VALID);
+    component.loadParameters();
+    sendCmd_SET_LOAD(0, 0, 99, true); component.doDispatch();
+    invoke_to_tick(0, 0); component.doDispatch();
+    EXPECT_DOUBLE_EQ(tlmHistory_BatterySoC->at(0).arg, 0.0);
+    EXPECT_FALSE(tlmHistory_PayloadEnabled->at(0).arg);
+    EXPECT_FALSE(tlmHistory_RadioEnabled->at(0).arg);
+}
 void PowerManagerTester::debounceAndShed() {
     paramSet_InitialSoC(9.0, Fw::ParamValid::VALID);
     component.loadParameters();

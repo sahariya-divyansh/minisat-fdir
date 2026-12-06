@@ -48,5 +48,15 @@ void SimEnvironmentTester::phaseBounds() {
         EXPECT_LT(tlmHistory_OrbitPhase->at(i).arg, 1.0);
     }
 }
+void SimEnvironmentTester::invalidConfig() {
+    paramSet_OrbitPeriodSeconds(0.0, Fw::ParamValid::VALID);
+    paramSet_EclipseFraction(2.0, Fw::ParamValid::VALID);
+    paramSet_TimeAcceleration(-1.0, Fw::ParamValid::VALID);
+    component.loadParameters();
+    invoke_to_tick(0, 0); component.doDispatch();
+    EXPECT_DOUBLE_EQ(tlmHistory_OrbitPhase->at(0).arg, 0.0);
+    EXPECT_TRUE(tlmHistory_InEclipse->at(0).arg);
+    EXPECT_DOUBLE_EQ(tlmHistory_MissionElapsedTime->at(0).arg, 0.0);
+}
 
 }

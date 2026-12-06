@@ -8,6 +8,7 @@
 
 TEST(PowerManager, chargeAndDischarge) { MiniSatFdir::PowerManagerTester tester; tester.chargeAndDischarge(); }
 TEST(PowerManager, socBounds) { MiniSatFdir::PowerManagerTester tester; tester.socBounds(); }
+TEST(PowerManager, invalidLoadAndEmptyBattery) { MiniSatFdir::PowerManagerTester tester; tester.invalidLoadAndEmptyBattery(); }
 TEST(PowerManager, debounceAndShed) { MiniSatFdir::PowerManagerTester tester; tester.debounceAndShed(); }
 
 int main(int argc, char** argv) {

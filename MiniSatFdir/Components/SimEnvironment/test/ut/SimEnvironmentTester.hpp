@@ -52,6 +52,7 @@ namespace MiniSatFdir {
       //! Behavioral tests
       void orbitAndEclipse();
       void phaseBounds();
+      void invalidConfig();
 
     private:
 

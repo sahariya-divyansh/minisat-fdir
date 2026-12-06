@@ -49,6 +49,7 @@ namespace MiniSatFdir {
       //! Behavioral tests
       void converges();
       void thresholds();
+      void zeroTimeConstant();
 
     private:
 

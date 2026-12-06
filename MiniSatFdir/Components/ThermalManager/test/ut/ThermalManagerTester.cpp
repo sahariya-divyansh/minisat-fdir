@@ -48,5 +48,12 @@ void ThermalManagerTester::thresholds() {
     for (U32 i = 0; i < 10; ++i) invoke_to_tick(0, 0);
     ASSERT_EVENTS_UnderTemp_SIZE(2);
 }
+void ThermalManagerTester::zeroTimeConstant() {
+    paramSet_PanelTau(0.0, Fw::ParamValid::VALID);
+    component.loadParameters();
+    invoke_to_illumination(0, false, 1.0);
+    invoke_to_tick(0, 0);
+    EXPECT_DOUBLE_EQ(tlmHistory_PanelTemp->at(0).arg, 40.0);
+}
 
 }
