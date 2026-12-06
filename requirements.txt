@@ -1,0 +1,6 @@
+# Source tag requirements:
+# -r https://raw.githubusercontent.com/nasa/fprime/refs/tags/v4.4.2/requirements.txt
+
+# Local requirements:
+-r ./lib/fprime/requirements.txt
+fprime-bootstrap==1.6.0
