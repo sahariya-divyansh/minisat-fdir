@@ -12,6 +12,12 @@
 
 namespace MiniSatFdir {
 
+  class TestableModeManager : public ModeManager {
+    public:
+      using ModeManager::ModeManager;
+      using ModeManager::dispatchAvailableMessages;
+  };
+
   class ModeManagerTester final :
     public ModeManagerGTestBase
   {
@@ -79,7 +85,7 @@ namespace MiniSatFdir {
       // ----------------------------------------------------------------------
 
       //! The component under test
-      ModeManager component;
+      TestableModeManager component;
 
   };
 

@@ -4,7 +4,7 @@
 #include "MiniSatFdir/Components/ModeManager/ModeManagerComponentAc.hpp"
 
 namespace MiniSatFdir {
-class ModeManager final : public ModeManagerComponentBase {
+class ModeManager : public ModeManagerComponentBase {
   public:
     explicit ModeManager(const char* const name);
     ~ModeManager() override = default;

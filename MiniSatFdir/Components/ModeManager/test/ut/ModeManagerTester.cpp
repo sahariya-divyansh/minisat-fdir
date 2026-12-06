@@ -33,15 +33,15 @@ namespace MiniSatFdir {
   // ----------------------------------------------------------------------
 
 void ModeManagerTester::sample(F64 soc, F64 temperature, F64 rate) {
-    invoke_to_powerState(0, soc); component.doDispatch();
-    invoke_to_thermalState(0, temperature); component.doDispatch();
-    invoke_to_attitudeState(0, rate); component.doDispatch();
+    invoke_to_powerState(0, soc); component.dispatchAvailableMessages();
+    invoke_to_thermalState(0, temperature); component.dispatchAvailableMessages();
+    invoke_to_attitudeState(0, rate); component.dispatchAvailableMessages();
 }
 void ModeManagerTester::step() {
     invoke_to_tick(0, 0);
-    component.doDispatch();
-    component.doDispatch();
-    component.doDispatch();
+    component.dispatchAvailableMessages();
+    component.dispatchAvailableMessages();
+    component.dispatchAvailableMessages();
 }
 Mode ModeManagerTester::currentMode() const {
     return tlmHistory_CurrentMode->at(tlmHistory_CurrentMode->size() - 1).arg;
@@ -79,15 +79,15 @@ void ModeManagerTester::rateFault() {
 }
 void ModeManagerTester::commandsAndReset() {
     sample(80.0, 0.0, 0.0); step();
-    sendCmd_SET_MODE(0, 0, 99); component.doDispatch();
+    sendCmd_SET_MODE(0, 0, 99); component.dispatchAvailableMessages();
     ASSERT_EVENTS_InvalidTransition_SIZE(1);
-    sendCmd_SET_MODE(0, 1, 2); component.doDispatch(); component.doDispatch();
+    sendCmd_SET_MODE(0, 1, 2); component.dispatchAvailableMessages(); component.dispatchAvailableMessages();
     EXPECT_EQ(currentMode(), Mode::LOW_POWER);
-    sendCmd_SET_MODE(0, 2, 3); component.doDispatch(); component.doDispatch();
+    sendCmd_SET_MODE(0, 2, 3); component.dispatchAvailableMessages(); component.dispatchAvailableMessages();
     EXPECT_EQ(currentMode(), Mode::SAFE);
-    sendCmd_SET_MODE(0, 3, 1); component.doDispatch(); component.doDispatch();
+    sendCmd_SET_MODE(0, 3, 1); component.dispatchAvailableMessages(); component.dispatchAvailableMessages();
     EXPECT_EQ(currentMode(), Mode::NOMINAL);
-    sendCmd_RESET_FDIR(0, 4); component.doDispatch(); component.doDispatch();
+    sendCmd_RESET_FDIR(0, 4); component.dispatchAvailableMessages(); component.dispatchAvailableMessages();
     EXPECT_EQ(currentMode(), Mode::BOOT);
     step(); EXPECT_EQ(currentMode(), Mode::NOMINAL);
 }
@@ -98,15 +98,15 @@ void ModeManagerTester::transitionRowsAndClear() {
     sample(5.0, 0.0, 0.0);
     step(); step(); step(); EXPECT_EQ(currentMode(), Mode::SAFE);
     sample(80.0, 0.0, 0.0);
-    sendCmd_CLEAR_FAULTS(0, 0); component.doDispatch();
-    sendCmd_SET_MODE(0, 1, 2); component.doDispatch(); component.doDispatch();
+    sendCmd_CLEAR_FAULTS(0, 0); component.dispatchAvailableMessages();
+    sendCmd_SET_MODE(0, 1, 2); component.dispatchAvailableMessages(); component.dispatchAvailableMessages();
     EXPECT_EQ(currentMode(), Mode::LOW_POWER);
-    sendCmd_RESET_FDIR(0, 2); component.doDispatch(); component.doDispatch();
+    sendCmd_RESET_FDIR(0, 2); component.dispatchAvailableMessages(); component.dispatchAvailableMessages();
     EXPECT_EQ(currentMode(), Mode::BOOT);
     step(); EXPECT_EQ(currentMode(), Mode::NOMINAL);
-    sendCmd_SET_MODE(0, 3, 3); component.doDispatch(); component.doDispatch();
+    sendCmd_SET_MODE(0, 3, 3); component.dispatchAvailableMessages(); component.dispatchAvailableMessages();
     EXPECT_EQ(currentMode(), Mode::SAFE);
-    sendCmd_RESET_FDIR(0, 4); component.doDispatch(); component.doDispatch();
+    sendCmd_RESET_FDIR(0, 4); component.dispatchAvailableMessages(); component.dispatchAvailableMessages();
     EXPECT_EQ(currentMode(), Mode::BOOT);
 }
 void ModeManagerTester::bootCritical() {
