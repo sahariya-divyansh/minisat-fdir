@@ -53,7 +53,9 @@ The nominal alarm rate is the fraction of nominal samples flagged. The onboard
 delay uses the first transition to LOW_POWER or SAFE after a fault starts;
 ground minus onboard is reported only for windows with both reactions. Positive
 values mean the ground detector is slower. A fault with no onboard mode
-transition shows `n/a` rather than implying a zero reaction time.
+transition shows `n/a` rather than implying a zero reaction time. For synthetic
+traces, the mode timeline is a simplified replica of ModeManager's rules; for
+live JSONL input, it comes from captured `CurrentMode` telemetry.
 
 ## Reproduction
 
