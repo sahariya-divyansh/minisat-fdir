@@ -13,3 +13,5 @@ connected in the MiniSat deployment. At a
 
 The models are deterministic by default and intended for fault handling demos,
 not spacecraft performance prediction. The SDDs list every parameter and unit.
+The injected battery drain changes electrical load but is excluded from the
+thermal `heat` port because the test load is modeled outside the enclosure.

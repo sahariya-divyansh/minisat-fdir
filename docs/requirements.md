@@ -1,9 +1,8 @@
 # Requirements
 
 The first mission component requirements are below. Each ID links to its
-component implementation and F Prime GTest method. The tests exercise the
-model before deployment wiring; the 1 Hz reporting rate requires a 1 Hz
-topology scheduler when integrated.
+component implementation and F Prime GTest method. The full deployment uses a
+1 Hz topology scheduler for mission sampling.
 
 | ID | Requirement | Verification method |
 | --- | --- | --- |
