@@ -96,6 +96,8 @@ detector's zero nominal alarms in this trace.
 
 Nominal-only Isolation Forest training can flag prolonged post-fault recovery
 as extra alarms; precision therefore depends on the event-window convention.
+The nominal alarm rate is measured on the same nominal trace used to fit
+Isolation Forest, so it is optimistic for unseen operating conditions.
 The synthetic model shares assumptions with the onboard simulator and is not
 an independent physical validation. The live capture runner has not established
 GDS transport latency or synchronized its clock to the flight scheduler. The
