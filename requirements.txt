@@ -4,3 +4,7 @@
 # Local requirements:
 -r ./lib/fprime/requirements.txt
 fprime-bootstrap==1.6.0
+
+# Complete the upstream dependency pins for reproducible setup.
+pip==25.1.1
+typing-inspection==0.4.5
