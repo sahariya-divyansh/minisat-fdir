@@ -6,7 +6,7 @@ JOBS ?= 4
 export VIRTUAL_ENV := $(CURDIR)/.venv
 export PATH := $(VIRTUAL_ENV)/bin:$(PATH)
 
-.PHONY: help setup generate build test unit-test run clean
+.PHONY: help setup generate build test unit-test run clean analytics-setup analytics-test analytics-lint analytics-eval
 
 help:
 	@printf '%s\n' \
@@ -17,6 +17,10 @@ help:
 	  'unit-test Build and run mission component GTest suites' \
 	  'run       Launch MiniSat with the GDS at http://localhost:5000' \
 	  'clean     Remove deployment build outputs' \
+	  'analytics-setup Install pinned ground analytics dependencies' \
+	  'analytics-test  Run synthetic analytics tests' \
+	  'analytics-lint  Run Ruff and mypy on analytics code' \
+	  'analytics-eval  Evaluate and plot the combined fault scenario' \
 	  'help      List targets (default)'
 
 setup:
@@ -45,3 +49,18 @@ run:
 
 clean:
 	cd MiniSat && fprime-util purge -f
+
+analytics-setup:
+	test -x .venv/bin/python || $(PYTHON) -m venv .venv
+	.venv/bin/python -m pip install -r analytics/requirements.txt
+	.venv/bin/python -m pip install --no-deps -e analytics
+
+analytics-test:
+	python3 -m pytest analytics/tests -q
+
+analytics-lint:
+	ruff check analytics/src analytics/tests scripts
+	mypy --config-file analytics/pyproject.toml analytics/src analytics/tests scripts
+
+analytics-eval:
+	minisat-analytics evaluate --scenario combined_fault
