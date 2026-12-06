@@ -83,6 +83,16 @@ needed, builds and checks each component, then runs the deployment integration
 test. Framework and autocoder unit tests remain disabled in `settings.ini`;
 this project does not claim to requalify upstream F Prime.
 
+The ground analytics package has separate targets and a separate CI job:
+
+```sh
+make analytics-setup
+make analytics-lint analytics-test analytics-eval
+```
+
+`analytics-test` uses seeded synthetic traces and needs no native build or GDS.
+The optional live GDS capture path is described in [analytics.md](analytics.md).
+
 ## Sources
 
 - [Official installation guide](https://fprime.jpl.nasa.gov/latest/docs/getting-started/installing-fprime/)

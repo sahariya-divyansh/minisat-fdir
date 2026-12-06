@@ -9,6 +9,9 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- Installable ground analytics package with deterministic scenario evaluation,
+  anomaly detectors, plots, and a best-effort GDS capture runner.
+
 - Autonomous FPP mode control, timed test fault injection, and full mission
   component topology with 1 Hz sampling and GDS verification.
 

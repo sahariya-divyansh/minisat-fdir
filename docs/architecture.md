@@ -40,3 +40,7 @@ events, and links to each component's parameter SDD.
 
 The [FDIR design](fdir-design.md) defines modes, thresholds, transition actions,
 fault injection, and rate group assignments. FaultInjector is a test facility.
+
+The [ground analytics package](analytics.md) consumes captured GDS telemetry or
+seeded scenario telemetry, runs three anomaly detectors, and compares their
+alarms with the onboard mode timeline. It does not command the spacecraft.

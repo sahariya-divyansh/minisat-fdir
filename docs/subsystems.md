@@ -1,7 +1,7 @@
 # Simulated subsystems
 
-These component libraries are built and tested independently of the MiniSat
-deployment. A future topology change will instantiate and connect them. At a
+These component libraries are built and tested independently and are also
+connected in the MiniSat deployment. At a
 1 Hz scheduler rate, each default tick represents 60 simulated seconds.
 
 | Component | Input and output behavior | Telemetry and events | Detailed design |
