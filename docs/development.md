@@ -77,12 +77,11 @@ real GDS and application, checks HTTP startup, sends
 installed GDS test API. It
 shuts the GDS down afterward. Logs are ignored under `MiniSat/logs/`.
 
-There are no mission components or component unit tests yet. Framework and
-autocoder unit tests are disabled in `settings.ini`; this project does not
-claim to requalify upstream F Prime. CI runs the integration test with pytest.
-When components are added, generate a unit-test cache with `fprime-util generate
---ut`, build with `fprime-util build --ut`, and run `fprime-util check` in each
-component directory. Add those checks to CI with the component.
+Four mission component GTest suites cover the simulated environment, power,
+thermal, and attitude models. `make test` generates the unit-test cache if
+needed, builds and checks each component, then runs the deployment integration
+test. Framework and autocoder unit tests remain disabled in `settings.ini`;
+this project does not claim to requalify upstream F Prime.
 
 ## Sources
 

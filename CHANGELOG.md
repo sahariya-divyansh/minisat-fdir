@@ -9,6 +9,9 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- Simulated orbit, power, thermal, and attitude components with typed ports,
+  configurable parameters, telemetry, events, and component unit tests.
+
 - MiniSatFdir project with F Prime v4.4.2 pinned as a submodule.
 - MiniSat native Linux deployment using standard framework services.
 - Make targets and CI for reproducible setup and builds.

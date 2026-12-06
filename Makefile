@@ -6,14 +6,15 @@ JOBS ?= 4
 export VIRTUAL_ENV := $(CURDIR)/.venv
 export PATH := $(VIRTUAL_ENV)/bin:$(PATH)
 
-.PHONY: help setup generate build test run clean
+.PHONY: help setup generate build test unit-test run clean
 
 help:
 	@printf '%s\n' \
 	  'setup     Initialize submodules and install dependencies in .venv' \
 	  'generate  Generate the native MiniSat build' \
 	  'build     Generate and compile MiniSat (JOBS=4 by default)' \
-	  'test      Run baseline validation' \
+	  'test      Run component and deployment validation' \
+	  'unit-test Build and run mission component GTest suites' \
 	  'run       Launch MiniSat with the GDS at http://localhost:5000' \
 	  'clean     Remove deployment build outputs' \
 	  'help      List targets (default)'
@@ -29,7 +30,13 @@ generate:
 build: generate
 	cd MiniSat && fprime-util build -j $(JOBS)
 
-test: build
+unit-test:
+	cd MiniSatFdir/Components/SimEnvironment && (test -f ../../../build-fprime-automatic-native-ut/CMakeCache.txt || fprime-util generate --ut)
+	@for component in SimEnvironment PowerManager ThermalManager AttitudeSensor; do \
+	  (cd MiniSatFdir/Components/$$component && fprime-util build --ut -j $(JOBS) && fprime-util check) || exit 1; \
+	done
+
+test: build unit-test
 	cd MiniSat && python3 -m pytest ../tests -q
 
 run:

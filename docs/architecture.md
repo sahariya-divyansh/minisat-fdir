@@ -4,30 +4,30 @@ MiniSatFdir is a simulated CubeSat fault detection, isolation, and recovery
 project. The foundation contains a native Linux deployment, `MiniSat`, with
 standard F Prime services and no mission components. It is not flight-qualified.
 
-## Planned components
+## Mission component data flow
 
-The following diagram describes intent, not implemented ports or connections.
-Interfaces, rates, fault thresholds, and recovery policies remain to be designed.
+The four components are reusable libraries and are not yet instantiated in the
+MiniSat topology. The next integration step will connect their ports.
 
 ```mermaid
 flowchart LR
-    SimEnvironment -->|simulated power state| PowerManager
-    SimEnvironment -->|simulated temperatures| ThermalManager
-    SimEnvironment -->|simulated attitude| AttitudeSensor
-    PowerManager -->|health and faults| ModeManager
-    ThermalManager -->|health and faults| ModeManager
-    AttitudeSensor -->|health and faults| ModeManager
-    ModeManager -->|operating mode| SimEnvironment
+    Clock[1 Hz scheduler] --> SimEnvironment
+    Clock --> PowerManager
+    Clock --> ThermalManager
+    Clock --> AttitudeSensor
+    SimEnvironment -->|Illumination: eclipse and sun factor| PowerManager
+    SimEnvironment -->|Illumination: eclipse and sun factor| ThermalManager
+    PowerManager -->|HeatInput: load watts| ThermalManager
+    ModeManager[Future ModeManager] -->|ShedLoads| PowerManager
 ```
 
-| Component | Planned responsibility |
-| --- | --- |
-| SimEnvironment | Deterministic simulated environment and fault injection |
-| PowerManager | Power monitoring and power fault detection |
-| ThermalManager | Thermal monitoring and thermal fault detection |
-| AttitudeSensor | Simulated attitude measurements and sensor health |
-| ModeManager | Mode transitions and coordinated recovery policy |
+At default settings a scheduler tick advances 60 simulated seconds, so a
+92-minute orbit takes 92 wall seconds at 1 Hz. The environment acceleration and
+power/thermal step parameters must remain aligned when wired. ThermalManager
+is passive because synchronous calls suffice for its short calculation.
+The [subsystem behavior reference](subsystems.md) lists commands, telemetry,
+events, and links to each component's parameter SDD.
 
-Deployment services provide command dispatch, telemetry, events, time, and
-ground communications. Mission requirements and tests must precede claims
-about fault coverage or recovery behavior.
+## Future integration
+
+ModeManager will consume subsystem health and use PowerManager's shedLoads input to disable nonessential loads. Its recovery policy and deployment wiring are outside this component change.
