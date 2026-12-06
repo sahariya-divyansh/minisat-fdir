@@ -43,7 +43,10 @@ def test_gds_jsonl_normalization(tmp_path: Path) -> None:
     )
     frame = load_jsonl(path)
     assert frame["timestamp"].tolist() == [1.0, 2.0]
-    assert frame["channel"].tolist() == ["CurrentMode", "BatterySoC"]
+    assert frame["channel"].tolist() == [
+        "MiniSat.modeManager.CurrentMode",
+        "MiniSat.powerManager.BatterySoC",
+    ]
     with pytest.raises(ValueError, match="timestamp"):
         normalize([{"channel": "BatterySoC", "value": 1}])
 

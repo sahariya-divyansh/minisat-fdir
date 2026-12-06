@@ -19,7 +19,7 @@ def normalize(records: Iterable[dict[str, Any]]) -> pd.DataFrame:
         rows.append(
             {
                 "timestamp": float(record["timestamp"]),
-                "channel": str(record["channel"]).split(".")[-1],
+                "channel": str(record["channel"]),
                 "value": record["value"],
             }
         )
@@ -34,6 +34,7 @@ def load_jsonl(path: Path) -> pd.DataFrame:
 
 def features(telemetry: pd.DataFrame) -> pd.DataFrame:
     numeric = telemetry.copy()
+    numeric["channel"] = numeric["channel"].str.rsplit(".", n=1).str[-1]
     numeric["value"] = pd.to_numeric(numeric["value"], errors="coerce")
     wide = numeric.pivot_table(index="timestamp", columns="channel", values="value", aggfunc="last")
     wide = wide.sort_index().ffill()

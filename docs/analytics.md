@@ -13,7 +13,8 @@ documents command sending and telemetry histories. The installed v4.4.0
 objects; their template name, value, and FSW timestamp are used by
 `scripts/live_capture_case.py`. The runner writes JSON lines with `timestamp`,
 `channel`, and `value`, which `load_jsonl` normalizes to a pandas DataFrame.
-There is no assumed CSV schema.
+Full GDS channel names are preserved; feature extraction maps their final name
+segment to the modeled channels. There is no assumed CSV schema.
 
 Run `make run` in one Linux/WSL terminal, then
 `python scripts/run_scenario.py --scenario gyro_tumble` in another with the

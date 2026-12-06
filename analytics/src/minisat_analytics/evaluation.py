@@ -92,7 +92,7 @@ def evaluate(
     if captured is None:
         data = generate(scenario)
     else:
-        mode_rows = captured[captured["channel"] == "CurrentMode"]
+        mode_rows = captured[captured["channel"].str.rsplit(".", n=1).str[-1] == "CurrentMode"]
         if mode_rows.empty:
             raise ValueError("captured telemetry needs CurrentMode for onboard comparison")
         modes = mode_rows[["timestamp", "value"]].rename(columns={"value": "mode"})
