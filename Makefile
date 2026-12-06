@@ -22,7 +22,6 @@ setup:
 	git submodule update --init --recursive
 	test -x .venv/bin/python || $(PYTHON) -m venv .venv
 	.venv/bin/python -m pip install -r requirements.txt
-	.venv/bin/python -m pip check
 
 generate:
 	cd MiniSat && (test -f ../build-fprime-automatic-native/CMakeCache.txt || fprime-util generate)

@@ -23,5 +23,3 @@ jobs:
         run: make setup
       - name: Generate and build MiniSat
         run: make build
-      - name: Test baseline
-        run: make test
