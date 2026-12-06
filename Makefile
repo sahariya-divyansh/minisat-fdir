@@ -32,8 +32,9 @@ build: generate
 
 unit-test:
 	cd MiniSatFdir/Components/SimEnvironment && (test -f ../../../build-fprime-automatic-native-ut/CMakeCache.txt || fprime-util generate --ut)
-	@for component in SimEnvironment PowerManager ThermalManager AttitudeSensor; do \
-	  (cd MiniSatFdir/Components/$$component && fprime-util build --ut -j $(JOBS) && fprime-util check) || exit 1; \
+	@for component in SimEnvironment PowerManager ThermalManager AttitudeSensor ModeManager FaultInjector; do \
+	  (cd MiniSatFdir/Components/$$component && fprime-util build --ut -j $(JOBS) --target MiniSatFdir_Components_$${component}_ut_exe) || exit 1; \
+	  ./build-fprime-automatic-native-ut/bin/Linux/MiniSatFdir_Components_$${component}_ut_exe || exit 1; \
 	done
 
 test: build unit-test

@@ -9,6 +9,9 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- Autonomous FPP mode control, timed test fault injection, and full mission
+  component topology with 1 Hz sampling and GDS verification.
+
 - Simulated orbit, power, thermal, and attitude components with typed ports,
   configurable parameters, telemetry, events, and component unit tests.
 

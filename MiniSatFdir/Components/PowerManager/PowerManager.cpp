@@ -15,6 +15,18 @@ void PowerManager::shedLoads_handler(FwIndexType) {
     m_payload = false;
     m_radio = false;
 }
+void PowerManager::setLoad_handler(FwIndexType, U32 load, bool enabled) {
+    if (load == 0) m_payload = enabled;
+    if (load == 1) m_radio = enabled;
+}
+void PowerManager::powerFault_handler(FwIndexType, F64 extraLoad, F64 solarFactor) {
+    m_extraLoad = std::max(0.0, extraLoad);
+    m_solarFactor = clampValue(solarFactor, 0.0, 1.0);
+}
+void PowerManager::batteryOverride_handler(FwIndexType, F64 soc) {
+    m_soc = clampValue(soc, 0.0, 100.0);
+    m_initialized = true;
+}
 void PowerManager::SET_LOAD_cmdHandler(FwOpcodeType opCode, U32 cmdSeq, U32 load, bool enabled) {
     if (load == 0) m_payload = enabled;
     else if (load == 1) m_radio = enabled;
@@ -28,11 +40,12 @@ void PowerManager::tick_handler(FwIndexType, U32) {
         m_initialized = true;
     }
     const F64 capacity = std::max(0.001, this->paramGet_Capacity(valid));
-    const F64 solar = m_eclipse ? 0.0 : std::max(0.0, this->paramGet_PanelMaxPower(valid)) * m_sun;
+    const F64 solar = m_eclipse ? 0.0 : std::max(0.0, this->paramGet_PanelMaxPower(valid)) * m_sun * m_solarFactor;
     const F64 load = std::max(0.0, this->paramGet_BaselineLoad(valid)) +
                      (m_payload ? std::max(0.0, this->paramGet_PayloadLoad(valid)) : 0.0) +
-                     (m_radio ? std::max(0.0, this->paramGet_RadioLoad(valid)) : 0.0);
-    if (this->isConnected_heat_OutputPort(0)) this->heat_out(0, load);
+                     (m_radio ? std::max(0.0, this->paramGet_RadioLoad(valid)) : 0.0) + m_extraLoad;
+    // The injected drain represents an external electrical fault, not heat inside the battery.
+    if (this->isConnected_heat_OutputPort(0)) this->heat_out(0, load - m_extraLoad);
     const F64 net = solar - load;
     const F64 efficiency = net >= 0.0 ? clampValue(this->paramGet_ChargeEfficiency(valid), 0.0, 1.0)
                                       : 1.0 / std::max(0.001, this->paramGet_DischargeEfficiency(valid));
@@ -55,5 +68,6 @@ void PowerManager::tick_handler(FwIndexType, U32) {
     this->tlmWrite_TotalLoad(load);
     this->tlmWrite_PayloadEnabled(m_payload);
     this->tlmWrite_RadioEnabled(m_radio);
+    if (this->isConnected_powerState_OutputPort(0)) this->powerState_out(0, m_soc);
 }
 }

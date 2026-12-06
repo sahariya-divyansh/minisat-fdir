@@ -1,13 +1,13 @@
 # Architecture
 
 MiniSatFdir is a simulated CubeSat fault detection, isolation, and recovery
-project. The foundation contains a native Linux deployment, `MiniSat`, with
-standard F Prime services and no mission components. It is not flight-qualified.
+project. The native Linux deployment, `MiniSat`, combines standard F Prime
+services with six mission and test components. It is not flight-qualified.
 
 ## Mission component data flow
 
-The four components are reusable libraries and are not yet instantiated in the
-MiniSat topology. The next integration step will connect their ports.
+The four physical simulation components and ModeManager and FaultInjector are
+instantiated in the MiniSat topology. The 1 Hz rate group drives their ticks.
 
 ```mermaid
 flowchart LR
@@ -15,19 +15,28 @@ flowchart LR
     Clock --> PowerManager
     Clock --> ThermalManager
     Clock --> AttitudeSensor
+    Clock --> FaultInjector
+    Clock --> ModeManager
     SimEnvironment -->|Illumination: eclipse and sun factor| PowerManager
     SimEnvironment -->|Illumination: eclipse and sun factor| ThermalManager
     PowerManager -->|HeatInput: load watts| ThermalManager
-    ModeManager[Future ModeManager] -->|ShedLoads| PowerManager
+    PowerManager -->|PowerState| ModeManager
+    ThermalManager -->|ThermalState| ModeManager
+    AttitudeSensor -->|AttitudeState| ModeManager
+    ModeManager -->|LoadControl and ShedLoads| PowerManager
+    FaultInjector -->|test fault ports| PowerManager
+    FaultInjector -->|test fault ports| ThermalManager
+    FaultInjector -->|test fault ports| AttitudeSensor
 ```
 
 At default settings a scheduler tick advances 60 simulated seconds, so a
 92-minute orbit takes 92 wall seconds at 1 Hz. The environment acceleration and
 power/thermal step parameters must remain aligned when wired. ThermalManager
 is passive because synchronous calls suffice for its short calculation.
+The project overrides `ActiveRateGroupOutputPorts` from 10 to 12 for the 1 Hz
+group; the framework submodule is unchanged.
 The [subsystem behavior reference](subsystems.md) lists commands, telemetry,
 events, and links to each component's parameter SDD.
 
-## Future integration
-
-ModeManager will consume subsystem health and use PowerManager's shedLoads input to disable nonessential loads. Its recovery policy and deployment wiring are outside this component change.
+The [FDIR design](fdir-design.md) defines modes, thresholds, transition actions,
+fault injection, and rate group assignments. FaultInjector is a test facility.

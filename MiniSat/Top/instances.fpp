@@ -49,6 +49,36 @@ module MiniSat {
     stack size Default.STACK_SIZE \
     priority 40
 
+  @ Deterministic orbit environment
+  instance simEnvironment: MiniSatFdir.SimEnvironment base id 0x10020000 \
+    queue size Default.QUEUE_SIZE \
+    stack size Default.STACK_SIZE \
+    priority 39
+
+  @ Test-only fault injection
+  instance faultInjector: MiniSatFdir.FaultInjector base id 0x10021000 \
+    queue size Default.QUEUE_SIZE \
+    stack size Default.STACK_SIZE \
+    priority 38
+
+  @ Battery and switched loads
+  instance powerManager: MiniSatFdir.PowerManager base id 0x10022000 \
+    queue size Default.QUEUE_SIZE \
+    stack size Default.STACK_SIZE \
+    priority 37
+
+  @ Simulated attitude sensor
+  instance attitudeSensor: MiniSatFdir.AttitudeSensor base id 0x10023000 \
+    queue size Default.QUEUE_SIZE \
+    stack size Default.STACK_SIZE \
+    priority 36
+
+  @ Autonomous FDIR controller
+  instance modeManager: MiniSatFdir.ModeManager base id 0x10024000 \
+    queue size 32 \
+    stack size Default.STACK_SIZE \
+    priority 35
+
   # ----------------------------------------------------------------------
   # Queued component instances
   # ----------------------------------------------------------------------
@@ -67,5 +97,8 @@ module MiniSat {
   instance timer: Svc.LinuxTimer base id 0x10013000
 
   instance comDriver: Drv.TcpClient base id 0x10014000
+
+  @ Synchronous first-order thermal model
+  instance thermalManager: MiniSatFdir.ThermalManager base id 0x10025000
 
 }
