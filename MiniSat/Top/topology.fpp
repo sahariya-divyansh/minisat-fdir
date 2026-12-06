@@ -32,6 +32,12 @@ module MiniSat {
     instance timer
     instance comDriver
     instance cmdSeq
+    instance simEnvironment
+    instance faultInjector
+    instance powerManager
+    instance thermalManager
+    instance attitudeSensor
+    instance modeManager
 
   # ----------------------------------------------------------------------
   # Pattern graph specifiers
@@ -108,6 +114,12 @@ module MiniSat {
       rateGroup_1Hz.RateGroupMemberOut[3] -> ComCcsds.comQueue.run
       rateGroup_1Hz.RateGroupMemberOut[4] -> ComCcsds.aggregator.timeout
       rateGroup_1Hz.RateGroupMemberOut[5] -> CdhCore.cmdDisp.run
+      rateGroup_1Hz.RateGroupMemberOut[6] -> simEnvironment.tick
+      rateGroup_1Hz.RateGroupMemberOut[7] -> faultInjector.tick
+      rateGroup_1Hz.RateGroupMemberOut[8] -> powerManager.tick
+      rateGroup_1Hz.RateGroupMemberOut[9] -> thermalManager.tick
+      rateGroup_1Hz.RateGroupMemberOut[10] -> attitudeSensor.tick
+      rateGroup_1Hz.RateGroupMemberOut[11] -> modeManager.tick
 
       # 0.5Hz rate group
       rateGroupDriver.CycleOut[Ports_RateGroups.rateGroup_0_5Hz] -> rateGroup_0_5Hz.CycleIn
@@ -129,7 +141,18 @@ module MiniSat {
     }
 
     connections MiniSat {
-
+      simEnvironment.illumination[0] -> powerManager.illumination
+      simEnvironment.illumination[1] -> thermalManager.illumination
+      powerManager.heat -> thermalManager.heat
+      powerManager.powerState -> modeManager.powerState
+      thermalManager.thermalState -> modeManager.thermalState
+      attitudeSensor.attitudeState -> modeManager.attitudeState
+      modeManager.setLoad -> powerManager.setLoad
+      modeManager.shedLoads -> powerManager.shedLoads
+      faultInjector.powerFault -> powerManager.powerFault
+      faultInjector.thermalFault -> thermalManager.thermalFault
+      faultInjector.attitudeFault -> attitudeSensor.attitudeFault
+      faultInjector.batteryOverride -> powerManager.batteryOverride
     }
 
   }
