@@ -63,7 +63,7 @@ clean:
 
 format: analytics-setup
 	find MiniSatFdir/Components -maxdepth 2 \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format -i
-	ruff format analytics/src analytics/tests scripts
+	ruff format analytics/src analytics/tests analytics/main.py scripts
 
 lint: analytics-setup analytics-lint
 	find MiniSatFdir/Components -maxdepth 2 \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format --dry-run --Werror
@@ -82,8 +82,8 @@ analytics-test:
 	python3 -m pytest analytics/tests -q -p no:cacheprovider
 
 analytics-lint:
-	ruff check analytics/src analytics/tests scripts dashboard
-	mypy --config-file analytics/pyproject.toml analytics/src analytics/tests scripts dashboard
+	ruff check analytics/src analytics/tests analytics/main.py scripts dashboard
+	mypy --config-file analytics/pyproject.toml analytics/src analytics/tests analytics/main.py scripts dashboard
 
 analytics-eval:
 	minisat-analytics evaluate --scenario combined_fault

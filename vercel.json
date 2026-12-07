@@ -1,7 +1,22 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "echo No dependencies to install",
-  "buildCommand": "sh scripts/build_dashboard_site.sh",
-  "outputDirectory": "dashboard/dist"
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": null,
+      "installCommand": "echo No dependencies to install",
+      "buildCommand": "sh scripts/build_dashboard_site.sh",
+      "outputDirectory": "dashboard/dist"
+    },
+    "analytics": {
+      "root": "analytics",
+      "runtime": "python",
+      "entrypoint": "main:app",
+      "installCommand": "pip install -r requirements-vercel.txt && pip install --no-deps ."
+    }
+  },
+  "rewrites": [
+    { "source": "/api/analytics/(.*)", "destination": { "service": "analytics" } },
+    { "source": "/(.*)", "destination": { "service": "app" } }
+  ]
 }
