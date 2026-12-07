@@ -25,6 +25,8 @@ jobs:
         run: make build
       - name: Component and deployment tests
         run: make test
+      - name: Project lint
+        run: make lint
   analytics:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -42,6 +44,13 @@ jobs:
         run: make analytics-lint
       - name: Synthetic tests and report
         run: make analytics-test analytics-eval
+      - name: Regenerate figures twice and compare bytes
+        run: |
+          make figures
+          sha256sum docs/img/combined_fault.png docs/img/detection_delays.png docs/img/social-preview.png docs/img/combined_fault_results.md > /tmp/minisat-figures-first.sha
+          python scripts/make_figures.py
+          sha256sum docs/img/combined_fault.png docs/img/detection_delays.png docs/img/social-preview.png docs/img/combined_fault_results.md > /tmp/minisat-figures-second.sha
+          diff -u /tmp/minisat-figures-first.sha /tmp/minisat-figures-second.sha
   docs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -51,6 +60,8 @@ jobs:
           submodules: recursive
       - name: Check local documentation links
         run: python3 scripts/check_docs_links.py
+      - name: Check README images
+        run: python3 scripts/check_readme_images.py
       - name: Check Markdown links with Lychee
         uses: lycheeverse/lychee-action@8646ba30535128ac92d33dfc9133794bfdd9b411 # v2.8.0
         with:

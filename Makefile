@@ -6,7 +6,7 @@ JOBS ?= 4
 export VIRTUAL_ENV := $(CURDIR)/.venv
 export PATH := $(VIRTUAL_ENV)/bin:$(PATH)
 
-.PHONY: help setup generate build test unit-test run clean format lint analytics-setup analytics-test analytics-lint analytics-eval
+.PHONY: help setup generate build test unit-test run clean format lint figures analytics-setup analytics-test analytics-lint analytics-eval
 
 help:
 	@printf '%s\n' \
@@ -19,6 +19,7 @@ help:
 	  'clean     Remove deployment build outputs' \
 	  'format    Format project C++ and Python sources' \
 	  'lint      Check C++ formatting, Python lint/types, and local doc links' \
+	  'figures   Regenerate seeded README plots and social preview' \
 	  'analytics-setup Install pinned ground analytics dependencies' \
 	  'analytics-test  Run synthetic analytics tests' \
 	  'analytics-lint  Run Ruff and mypy on analytics code' \
@@ -59,6 +60,10 @@ format: analytics-setup
 lint: analytics-setup analytics-lint
 	find MiniSatFdir/Components -maxdepth 2 \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format --dry-run --Werror
 	python3 scripts/check_docs_links.py
+	python3 scripts/check_readme_images.py
+
+figures: analytics-setup
+	python3 scripts/make_figures.py
 
 analytics-setup:
 	test -x .venv/bin/python || $(PYTHON) -m venv .venv

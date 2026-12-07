@@ -9,6 +9,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)|!\[[^\]]*\]\(([^)]+)\)")
+COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
 SOURCES = [
     ROOT / "README.md",
     *sorted((ROOT / "docs").rglob("*.md")),
@@ -20,7 +21,8 @@ def main() -> int:
     failures: list[str] = []
     checked = 0
     for source in SOURCES:
-        for match in LINK.finditer(source.read_text(encoding="utf-8")):
+        rendered = COMMENT.sub("", source.read_text(encoding="utf-8"))
+        for match in LINK.finditer(rendered):
             raw = match.group(1) or match.group(2)
             target = unquote(raw.split("#", 1)[0].strip().strip("<>"))
             if not target or re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I):
