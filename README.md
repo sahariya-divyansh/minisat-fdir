@@ -71,7 +71,7 @@ make run
 
 ## Battery-drain demo
 
-After `make run` starts, open the GDS and follow the [exact commands and expected observations](docs/demo.md). In a second Linux/WSL terminal:
+After `make run` starts, open <http://localhost:5000> and wait for `MiniSat.modeManager.CurrentMode = NOMINAL`. In a second Linux/WSL terminal:
 
 ```sh
 cd minisat-fdir
@@ -79,7 +79,20 @@ cd minisat-fdir
 fprime-cli command-send MiniSat.faultInjector.INJECT_FAULT --arguments 0 200 0
 ```
 
-The deployment integration test has observed `FaultInjected`, `FaultDetected`, and `ModeChanged`, with `CurrentMode` progressing through `LOW_POWER` to `SAFE`. The exact interactive CLI sequence has not yet been separately validated; the test uses the installed GDS API. No GDS screenshots are claimed.
+Watch `MiniSat.powerManager.BatterySoC` fall and `MiniSat.modeManager.CurrentMode` progress through `LOW_POWER` to `SAFE`. The deployment integration test checks `FaultInjected`, `FaultDetected`, and `ModeChanged` and both mode transitions. Then run:
+
+```sh
+fprime-cli command-send MiniSat.faultInjector.CLEAR_FAULT
+fprime-cli command-send MiniSat.faultInjector.SET_BATTERY_SOC --arguments 30
+```
+
+At 30% SoC the mode remains `SAFE`. Set the test battery state above the 35% recovery threshold:
+
+```sh
+fprime-cli command-send MiniSat.faultInjector.SET_BATTERY_SOC --arguments 40
+```
+
+After five healthy 1 Hz samples, `CurrentMode` returns to `NOMINAL`. The exact interactive CLI sequence has not yet been separately validated; the integration test uses the installed GDS Python API. See [demo notes](docs/demo.md) for guards and timing limits. No GDS screenshots are claimed.
 
 ## Ground analytics results
 
