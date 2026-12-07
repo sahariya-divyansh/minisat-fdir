@@ -52,11 +52,11 @@ run:
 clean:
 	cd MiniSat && fprime-util purge -f
 
-format:
+format: analytics-setup
 	find MiniSatFdir/Components -maxdepth 2 \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format -i
 	ruff format analytics/src analytics/tests scripts
 
-lint: analytics-lint
+lint: analytics-setup analytics-lint
 	find MiniSatFdir/Components -maxdepth 2 \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format --dry-run --Werror
 	python3 scripts/check_docs_links.py
 
