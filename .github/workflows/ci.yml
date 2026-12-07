@@ -48,7 +48,7 @@ jobs:
         run: |
           make figures
           sha256sum docs/img/combined_fault.png docs/img/detection_delays.png docs/img/social-preview.png docs/img/combined_fault_results.md > /tmp/minisat-figures-first.sha
-          python scripts/make_figures.py
+          .venv/bin/python scripts/make_figures.py
           sha256sum docs/img/combined_fault.png docs/img/detection_delays.png docs/img/social-preview.png docs/img/combined_fault_results.md > /tmp/minisat-figures-second.sha
           diff -u /tmp/minisat-figures-first.sha /tmp/minisat-figures-second.sha
   docs:

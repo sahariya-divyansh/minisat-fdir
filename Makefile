@@ -63,7 +63,7 @@ lint: analytics-setup analytics-lint
 	python3 scripts/check_readme_images.py
 
 figures: analytics-setup
-	python3 scripts/make_figures.py
+	.venv/bin/python scripts/make_figures.py
 
 analytics-setup:
 	test -x .venv/bin/python || $(PYTHON) -m venv .venv
