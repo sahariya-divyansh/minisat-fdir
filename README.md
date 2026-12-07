@@ -92,7 +92,7 @@ At 30% SoC the mode remains `SAFE`. Set the test battery state above the 35% rec
 fprime-cli command-send MiniSat.faultInjector.SET_BATTERY_SOC --arguments 40
 ```
 
-After five healthy 1 Hz samples, `CurrentMode` returns to `NOMINAL`. The exact interactive CLI sequence has not yet been separately validated; the integration test uses the installed GDS Python API. See [demo notes](docs/demo.md) for guards and timing limits. No GDS screenshots are claimed.
+After five healthy 1 Hz samples, `CurrentMode` returns to `NOMINAL`. In a live CLI run, channel readback showed `SAFE` after the drain, `SAFE` after the 30% setter, and `NOMINAL` after the 40% setter. The intermediate `LOW_POWER` transition is checked by the deployment integration test. See [demo notes](docs/demo.md) for guards and timing limits. No GDS screenshots are claimed.
 
 ## Ground analytics results
 
