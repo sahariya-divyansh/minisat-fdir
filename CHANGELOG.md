@@ -16,6 +16,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Fixed
 
+- Omit the static Vercel service's optional framework field; Services rejects
+  `null` for this field.
 - Stop local GDS and dashboard process groups together on Ctrl+C so later
   integration runs start with a fresh satellite.
 - Local, read-only mission dashboard with plain-language status, battery trend,

@@ -3,7 +3,6 @@
   "services": {
     "app": {
       "root": ".",
-      "framework": null,
       "installCommand": "echo No dependencies to install",
       "buildCommand": "sh scripts/build_dashboard_site.sh",
       "outputDirectory": "dashboard/dist"
