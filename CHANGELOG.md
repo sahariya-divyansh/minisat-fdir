@@ -7,6 +7,12 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- Topology-derived README diagrams, reproducible simulated analytics plots,
+  a scripted social preview, and manual GDS screenshot instructions.
+- README image validation in local lint and CI.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

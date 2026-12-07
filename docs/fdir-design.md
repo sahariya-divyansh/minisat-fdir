@@ -13,23 +13,27 @@ and debounce counts below are 1 Hz wall-time samples.
 ```mermaid
 stateDiagram-v2
     [*] --> BOOT
-    BOOT --> NOMINAL: first tick
-    BOOT --> SAFE: critical fault on first tick
-    NOMINAL --> LOW_POWER: low SoC for N samples
-    NOMINAL --> SAFE: critical, thermal, or rate fault for N samples
-    LOW_POWER --> SAFE: critical, thermal, or rate fault for N samples
-    LOW_POWER --> NOMINAL: healthy and high SoC for M samples
-    SAFE --> NOMINAL: healthy and high SoC for M samples
-    NOMINAL --> SAFE: SET_MODE(3)
-    NOMINAL --> LOW_POWER: SET_MODE(2)
-    LOW_POWER --> SAFE: SET_MODE(3)
-    LOW_POWER --> NOMINAL: SET_MODE(1)
-    SAFE --> LOW_POWER: SET_MODE(2)
-    SAFE --> NOMINAL: SET_MODE(1)
+    BOOT --> NOMINAL: first tick without qualified major fault
+    BOOT --> SAFE: qualified major fault or SET_MODE(3)
+    NOMINAL --> LOW_POWER: SoC <25% for 3 samples or guarded SET_MODE(2)
+    NOMINAL --> SAFE: major fault for 3 samples or SET_MODE(3)
+    LOW_POWER --> SAFE: major fault for 3 samples or SET_MODE(3)
+    LOW_POWER --> NOMINAL: SoC >35%, no fault for 5 samples or guarded SET_MODE(1)
+    SAFE --> NOMINAL: SoC >35%, no fault for 5 samples or guarded SET_MODE(1)
+    SAFE --> LOW_POWER: guarded SET_MODE(2)
     NOMINAL --> BOOT: RESET_FDIR
     LOW_POWER --> BOOT: RESET_FDIR
     SAFE --> BOOT: RESET_FDIR
 ```
+
+At the default parameters, a **major fault** is SoC <10%, battery temperature
+outside -30..50 °C, or angular rate >5 deg/s, each for 3 consecutive 1 Hz
+samples. Ground `SET_MODE(1)` additionally requires SoC >35% and no active
+fault; `SET_MODE(2)` requires no active major fault. `SET_MODE(3)` is allowed
+from any other mode. These numeric defaults come from
+[`ModeManager.fpp`](../MiniSatFdir/Components/ModeManager/ModeManager.fpp);
+signal edges come from
+[`ModeMachine.fpp`](../MiniSatFdir/Components/ModeManager/ModeMachine.fpp).
 
 | From | To | Trigger | Guard | Action |
 | --- | --- | --- | --- | --- |

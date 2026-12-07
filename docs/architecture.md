@@ -4,7 +4,7 @@ MiniSatFdir is a simulated CubeSat fault detection, isolation, and recovery
 project. The native Linux deployment, `MiniSat`, combines standard F Prime
 services with six mission and test components. It is not flight-qualified.
 
-The [README architecture diagram](../README.md#architecture) is the first-view
+The [README architecture diagram](../README.md#why-this-exists) is the first-view
 summary. The diagram below names the typed mission ports and scheduler path.
 
 ## Mission component data flow
@@ -14,23 +14,38 @@ instantiated in the MiniSat topology. The 1 Hz rate group drives their ticks.
 
 ```mermaid
 flowchart LR
-    Clock[1 Hz scheduler] --> SimEnvironment
-    Clock --> PowerManager
-    Clock --> ThermalManager
-    Clock --> AttitudeSensor
-    Clock --> FaultInjector
-    Clock --> ModeManager
-    SimEnvironment -->|Illumination: eclipse and sun factor| PowerManager
-    SimEnvironment -->|Illumination: eclipse and sun factor| ThermalManager
-    PowerManager -->|HeatInput: load watts| ThermalManager
-    PowerManager -->|PowerState| ModeManager
-    ThermalManager -->|ThermalState| ModeManager
-    AttitudeSensor -->|AttitudeState| ModeManager
-    ModeManager -->|LoadControl and ShedLoads| PowerManager
-    FaultInjector -->|test fault ports| PowerManager
-    FaultInjector -->|test fault ports| ThermalManager
-    FaultInjector -->|test fault ports| AttitudeSensor
+    Timer["timer → rateGroupDriver → rateGroup_1Hz"] -->|tick: 1 Hz| Env[simEnvironment]
+    Timer -->|tick| Inject[faultInjector]
+    Timer -->|tick| Power[powerManager]
+    Timer -->|tick| Thermal[thermalManager]
+    Timer -->|tick| Attitude[attitudeSensor]
+    Timer -->|tick| Mode[modeManager]
+    Env -->|illumination 0| Power
+    Env -->|illumination 1| Thermal
+    Power -->|heat| Thermal
+    Power -->|powerState| Mode
+    Thermal -->|thermalState| Mode
+    Attitude -->|attitudeState| Mode
+    Mode -->|setLoad / shedLoads| Power
+    Inject -->|powerFault / batteryOverride| Power
+    Inject -->|thermalFault| Thermal
+    Inject -->|attitudeFault| Attitude
+    Power & Thermal & Attitude & Mode -->|telemetry / events| Cdh["CdhCore tlmSend / events"]
+    Cdh --> Com["ComCcsds comQueue / comStub"]
+    Com --> Driver["comDriver TCP"]
+    Driver <--> GDS["F Prime GDS"]
+    Driver -->|uplink commands| Router["ComCcsds fprimeRouter"]
+    Router --> Disp["CdhCore cmdDisp"]
+    Disp --> Inject & Mode
+    GDS --> Analytics["ground analytics capture"]
 ```
+
+The direct mission port edges and 1 Hz members above come from
+[`MiniSat/Top/topology.fpp`](../MiniSat/Top/topology.fpp).
+`MiniSatTopology.cpp` sets the base interval to one second and the rate-group
+divisors to 1, 2, and 4. ComCcsds and CdhCore provide the ground link; the
+analytics package consumes captured telemetry and does not command the flight
+deployment.
 
 At default settings a scheduler tick advances 60 simulated seconds, so a
 92-minute orbit takes 92 wall seconds at 1 Hz. The environment acceleration and

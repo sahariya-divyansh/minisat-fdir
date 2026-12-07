@@ -69,9 +69,18 @@ minisat-analytics plot --scenario battery_drain
 
 The CLI writes PNG plots to ignored `analytics/reports/`. One curated example
 is checked in at [combined fault plot](img/combined_fault.png).
-Regenerate it with `python scripts/make_figures.py` from the project root after
-`make analytics-setup`; the script uses the seeded combined scenario and
-RateOfChange alarms.
+Regenerate the [SoC plot](img/combined_fault.png),
+[per-fault delay plot](img/detection_delays.png), and
+[evaluation table](img/combined_fault_results.md) with `make figures`. The
+script uses the seeded combined scenario and all three detector alarm series.
+Both plots are labelled as simulated data. The
+[social preview](img/social-preview.png) is a scripted architecture motif,
+not a GDS capture. [Screenshot instructions](img/README.md) list the real GDS
+screenshots a maintainer can capture manually.
+The delay plot counts the first alarm inside each expected detection window,
+using the same rule as the evaluation table. Combined-scenario fault windows
+overlap, so these plotted delays do not establish causal attribution to an
+individual fault.
 
 ## Synthetic results
 
