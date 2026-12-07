@@ -4,6 +4,9 @@ MiniSatFdir is a simulated CubeSat fault detection, isolation, and recovery
 project. The native Linux deployment, `MiniSat`, combines standard F Prime
 services with six mission and test components. It is not flight-qualified.
 
+The [README architecture diagram](../README.md#architecture) is the first-view
+summary. The diagram below names the typed mission ports and scheduler path.
+
 ## Mission component data flow
 
 The four physical simulation components and ModeManager and FaultInjector are
@@ -44,3 +47,5 @@ fault injection, and rate group assignments. FaultInjector is a test facility.
 The [ground analytics package](analytics.md) consumes captured GDS telemetry or
 seeded scenario telemetry, runs three anomaly detectors, and compares their
 alarms with the onboard mode timeline. It does not command the spacecraft.
+See the [demo](demo.md) for the observed FDIR sequence and the
+[testing strategy](testing-strategy.md) for its verification boundary.

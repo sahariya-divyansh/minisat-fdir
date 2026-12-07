@@ -69,6 +69,9 @@ minisat-analytics plot --scenario battery_drain
 
 The CLI writes PNG plots to ignored `analytics/reports/`. One curated example
 is checked in at [combined fault plot](img/combined_fault.png).
+Regenerate it with `python scripts/make_figures.py` from the project root after
+`make analytics-setup`; the script uses the seeded combined scenario and
+RateOfChange alarms.
 
 ## Synthetic results
 
