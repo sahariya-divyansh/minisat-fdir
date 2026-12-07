@@ -38,6 +38,7 @@ flowchart LR
     Router --> Disp["CdhCore cmdDisp"]
     Disp --> Inject & Mode
     GDS --> Analytics["ground analytics capture"]
+    GDS -->|read-only HTTP history| Dashboard["local mission dashboard :8000"]
 ```
 
 The direct mission port edges and 1 Hz members above come from

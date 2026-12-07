@@ -6,7 +6,7 @@ JOBS ?= 4
 export VIRTUAL_ENV := $(CURDIR)/.venv
 export PATH := $(VIRTUAL_ENV)/bin:$(PATH)
 
-.PHONY: help setup generate build test unit-test run clean format lint figures analytics-setup analytics-test analytics-lint analytics-eval
+.PHONY: help setup generate build test unit-test run dashboard-test clean format lint figures analytics-setup analytics-test analytics-lint analytics-eval
 
 help:
 	@printf '%s\n' \
@@ -15,7 +15,8 @@ help:
 	  'build     Generate and compile MiniSat (JOBS=4 by default)' \
 	  'test      Run component and deployment validation' \
 	  'unit-test Build and run mission component GTest suites' \
-	  'run       Launch MiniSat with the GDS at http://localhost:5000' \
+	  'run       Launch MiniSat, GDS (:5000), and the simple dashboard (:8000)' \
+	  'dashboard-test Run the local dashboard adapter tests' \
 	  'clean     Remove deployment build outputs' \
 	  'format    Format project C++ and Python sources' \
 	  'lint      Check C++ formatting, Python lint/types, and local doc links' \
@@ -44,11 +45,14 @@ unit-test:
 	  ./build-fprime-automatic-native-ut/bin/Linux/MiniSatFdir_Components_$${component}_ut_exe || exit 1; \
 	done
 
-test: build unit-test
+dashboard-test:
+	python3 -m unittest discover -s dashboard/tests -v
+
+test: build unit-test dashboard-test
 	cd MiniSat && python3 -m pytest ../tests -q
 
 run:
-	cd MiniSat && fprime-gds
+	@python3 dashboard/server.py & dashboard_pid=$$!; trap 'kill $$dashboard_pid 2>/dev/null || true' EXIT INT TERM; cd MiniSat && fprime-gds
 
 clean:
 	cd MiniSat && fprime-util purge -f
@@ -74,8 +78,8 @@ analytics-test:
 	python3 -m pytest analytics/tests -q -p no:cacheprovider
 
 analytics-lint:
-	ruff check analytics/src analytics/tests scripts
-	mypy --config-file analytics/pyproject.toml analytics/src analytics/tests scripts
+	ruff check analytics/src analytics/tests scripts dashboard
+	mypy --config-file analytics/pyproject.toml analytics/src analytics/tests scripts dashboard
 
 analytics-eval:
 	minisat-analytics evaluate --scenario combined_fault

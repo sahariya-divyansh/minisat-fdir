@@ -15,6 +15,7 @@
 - [Highlights](#highlights)
 - [FDIR modes](#fdir-modes)
 - [Quick start](#quick-start)
+- [Simple mission dashboard](#simple-mission-dashboard)
 - [Battery-drain demo](#battery-drain-demo)
 - [Results](#results)
 - [Limitations and non-goals](#limitations-and-non-goals)
@@ -97,7 +98,11 @@ make test
 make run
 ```
 
-`make test` runs six component GTest suites and two deployment GDS integration tests; `make run` starts GDS at <http://localhost:5000> until Ctrl+C. [Development notes](docs/development.md) cover tool versions and extra targets.
+`make test` runs six component GTest suites, the dashboard adapter tests, and two deployment GDS integration tests. `make run` starts MiniSat, GDS, and the simple dashboard until Ctrl+C. Open <http://localhost:8000> for the mission view or <http://localhost:5000> for F Prime's engineering console. [Development notes](docs/development.md) cover tool versions and extra targets.
+
+## Simple mission dashboard
+
+The screenshots of Commanding, Events, Channels, and Advanced are **F Prime's stock GDS**. It is the engineering interface used by this project, with many framework controls that a first-time viewer does not need. The project dashboard at <http://localhost:8000> presents live mode, battery, sunlight, temperature, energy use, and mission events in plain language. It uses a fixed light palette inspired by Wispr Flow and has no theme switch. Values appear only when real MiniSat telemetry arrives; it shows a waiting state otherwise. The GDS remains available for advanced commands. [Dashboard details](docs/dashboard.md) explain its data source and limits.
 
 ## Battery-drain demo
 
@@ -198,6 +203,7 @@ The [generated Markdown table](docs/img/combined_fault_results.md) is written by
 MiniSat/                 Native deployment and topology
 MiniSatFdir/Components/  Six F Prime mission and test components
 analytics/               Typed Python package and tests
+dashboard/               Local live mission view and adapter tests
 scenarios/               Reproducible JSON fault descriptions
 scripts/                 Live capture and figure generation
 tests/                   Deployment GDS integration tests
