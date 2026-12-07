@@ -62,6 +62,8 @@ jobs:
         run: python3 scripts/check_docs_links.py
       - name: Check README images
         run: python3 scripts/check_readme_images.py
+      - name: Build static Vercel preview
+        run: make site-build
       - name: Check Markdown links with Lychee
         uses: lycheeverse/lychee-action@8646ba30535128ac92d33dfc9133794bfdd9b411 # v2.8.0
         with:
