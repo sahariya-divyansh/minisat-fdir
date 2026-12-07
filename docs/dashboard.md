@@ -45,6 +45,12 @@ results table in JSON, labeled as deterministic synthetic data. It includes
 copies of the six scenario definitions because Vercel builds the `analytics`
 directory independently; a test checks they match the canonical `scenarios/` files.
 
+In the Vercel import form, use the repository root (`./`) and select **Services**
+for **Application Preset**. Vercel's Services guide says the project framework
+must be set to Services as well as having a `services` key in `vercel.json`.
+Do not select Python for the whole project; Python is only the `analytics`
+service runtime. Leave project-level build settings at their defaults.
+
 Both services have public paths: `/api/analytics/*` routes to `analytics`, and
 all other paths route to `app`. There are no service bindings: neither service
 calls the other from server-side code. Browser requests must use the public API
