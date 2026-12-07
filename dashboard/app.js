@@ -33,7 +33,7 @@ function renderChart(points) {
   const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
   line.setAttribute("points", coords);
   line.setAttribute("fill", "none");
-  line.setAttribute("stroke", "#7156dc");
+  line.setAttribute("stroke", "#004e47");
   line.setAttribute("stroke-width", "3");
   line.setAttribute("stroke-linecap", "round");
   line.setAttribute("stroke-linejoin", "round");
@@ -102,5 +102,19 @@ async function refresh() {
     render({live: false, values: {}, events: [], socHistory: []});
   }
 }
-refresh();
-setInterval(refresh, 1000);
+const hosted = document.documentElement.dataset.hosted === "true" ||
+  !["localhost", "127.0.0.1"].includes(window.location.hostname);
+if (hosted) {
+  document.body.classList.add("hosted");
+  $("hosted-preview").hidden = false;
+  $("preview-plot").src = "/combined_fault.png";
+  $("connection").lastChild.textContent = "Public preview · live simulator not connected";
+  $("console-link").href = "https://github.com/sahariya-divyansh/minisat-fdir";
+  $("console-link").textContent = "View source ↗";
+  $("footer-link").textContent = "Run make run locally for live telemetry and engineering controls.";
+} else {
+  $("console-link").href = "/console";
+  $("footer-link").querySelector("a").href = "/console";
+  refresh();
+  setInterval(refresh, 1000);
+}

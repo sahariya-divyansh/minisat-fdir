@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 from unittest.mock import patch
 
-from dashboard.server import GdsClient, normalize_value
+from dashboard.server import GdsClient, normalize_value, style_console_html
 
 
 class DashboardTests(unittest.TestCase):
@@ -50,6 +50,13 @@ class DashboardTests(unittest.TestCase):
     def test_unwrap_enum_without_changing_numbers(self) -> None:
         self.assertEqual(normalize_value({"value": "Mode.SAFE"}), "SAFE")
         self.assertEqual(normalize_value(25.0), 25.0)
+
+    def test_console_skin_removes_theme_script_without_touching_gds(self) -> None:
+        source = b'<head><script src="js/darkmode.js"></script></head><body></body>'
+        styled = style_console_html(source)
+        self.assertIn(b'/console-theme.css', styled)
+        self.assertNotIn(b'darkmode.js', styled)
+        self.assertIn(b'darkmode.js', source)
 
 
 if __name__ == "__main__":

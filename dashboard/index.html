@@ -3,32 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7f2">
+  <meta name="theme-color" content="#fffef0">
   <title>MiniSat — Mission view</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
+  <div class="announcement">MiniSat is a software simulation of autonomous satellite protection.</div>
   <div class="page">
     <header class="topbar">
-      <a class="brand" href="/" aria-label="MiniSat home"><span class="brand-mark">✦</span> MiniSat<span class="brand-dot">.</span></a>
-      <span class="top-label">A CubeSat software simulation</span>
-      <a class="text-link" href="http://127.0.0.1:5000" target="_blank" rel="noopener noreferrer">Open engineering console <span aria-hidden="true">↗</span></a>
+      <a class="brand" href="/" aria-label="MiniSat home"><span class="brand-mark">✦</span> MiniSat</a>
+      <span class="top-label">Mission view</span>
+      <a class="text-link" id="console-link" href="https://github.com/sahariya-divyansh/minisat-fdir">Engineering console <span aria-hidden="true">↗</span></a>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-line"></span> LIVE MISSION VIEW</div>
-          <h1 id="hero-title">A small satellite.<br><em>A clear picture.</em></h1>
+          <div class="eyebrow">MINISAT MISSION VIEW</div>
+          <h1 id="hero-title">A small satellite,<br><em>a clear picture.</em></h1>
           <p>See what the simulated satellite is doing, why it changes mode, and how it protects itself when something goes wrong.</p>
           <div id="connection" class="connection waiting" role="status" aria-live="polite"><span class="pulse"></span> Waiting for MiniSat telemetry</div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit-ring ring-outer"></div><div class="orbit-ring ring-inner"></div>
-          <div class="earth"></div><div class="satellite">✦</div>
-          <span class="art-label art-label-one">ORBIT</span><span class="art-label art-label-two">1 HZ SIMULATION</span>
-        </div>
+      </section>
+
+      <section id="hosted-preview" class="section hosted-preview" hidden aria-labelledby="preview-heading">
+        <span class="overline">REPRODUCIBLE SIMULATION</span>
+        <h2 id="preview-heading">See the fault recovery story.</h2>
+        <p>The public site is a project preview. This figure comes from the repository's deterministic synthetic scenario, not a live satellite or GDS connection.</p>
+        <img id="preview-plot" alt="Simulated battery charge and fault windows from the combined fault scenario" width="1200" height="720">
+        <p class="preview-caption">Simulated data · regenerate with <code>make figures</code></p>
       </section>
 
       <section class="section status-section" aria-labelledby="status-heading">
@@ -53,7 +58,7 @@
 
       <section class="section events-section" aria-labelledby="events-heading"><div class="section-heading"><div><span class="overline">04 / RECENT ACTIVITY</span><h2 id="events-heading">What changed?</h2></div><span class="section-hint">Latest mission events</span></div><div id="events" class="event-list"><p class="empty-events">Events will appear here when MiniSat is running.</p></div></section>
     </main>
-    <footer><span>MiniSat · Educational software simulation</span><span>Live data from your local F Prime GDS · <a href="http://127.0.0.1:5000" target="_blank" rel="noopener noreferrer">Advanced controls ↗</a></span></footer>
+    <footer><span>MiniSat · Educational software simulation</span><span id="footer-link">Live data from your local F Prime GDS · <a href="https://github.com/sahariya-divyansh/minisat-fdir">Advanced controls ↗</a></span></footer>
   </div>
 </body>
 </html>

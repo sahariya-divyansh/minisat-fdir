@@ -1,0 +1,28 @@
+/* Local GDS skin. The upstream F Prime files remain unchanged. */
+:root {
+  --primary: #efd8fa;
+  --primary-hover: #e6c7f5;
+  --primary-hover-border: #191817;
+  --secondary: #004e47;
+  --secondary-hover: #006057;
+  --bg-secondary-color: #004e47;
+  --secondary-btn-bkg: #004e47;
+  --secondary-btn-text: #fffef0;
+  --body-bkg: #fffef0;
+  --body-text: #191817;
+  --form-input-bkg: #fffdf7;
+  --form-input-border: #c9c9b8;
+  --input-label-bkg: #eeecdd;
+  --chart-card-bkg: #fffdf7;
+  --chart-navbar-bkg: #eeecdd;
+  --table-border-color: #dedecf;
+}
+body { background: #fffef0 !important; color: #191817 !important; font-family: Arial, Helvetica, sans-serif !important; }
+.navbar, .navbar-custom-style-x { background: #004e47 !important; }
+.navbar .nav-link { color: #fffef0 !important; }
+.navbar-darkmode { display: none !important; }
+.btn-primary, .btn-primary:focus { color: #191817 !important; background: #efd8fa !important; border: 1px solid #191817 !important; }
+.btn-primary:hover { background: #e6c7f5 !important; }
+.btn-secondary, .btn-secondary:focus { color: #fffef0 !important; background: #004e47 !important; border-color: #004e47 !important; }
+.table, .table td, .table th, .card, .card-body { background-color: #fffdf7; }
+.form-control, input, select, textarea { border-color: #c9c9b8; }

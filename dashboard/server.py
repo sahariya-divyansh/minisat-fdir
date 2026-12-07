@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlparse
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
 CHANNELS = {
@@ -54,6 +54,16 @@ def normalize_value(value: Any) -> Any:
 
 def channel_name(entry: dict[str, Any]) -> str:
     return str(entry.get("full_name") or entry.get("name") or "")
+
+
+def style_console_html(content: bytes) -> bytes:
+    """Skin the local GDS page without changing the installed framework files."""
+    html = content.decode("utf-8", errors="replace")
+    html = html.replace('<script src="js/darkmode.js"></script>', "")
+    html = html.replace(
+        "</head>", '<link rel="stylesheet" href="/console-theme.css"></head>', 1
+    )
+    return html.encode("utf-8")
 
 
 class GdsClient:
@@ -150,28 +160,66 @@ class GdsClient:
 class Handler(BaseHTTPRequestHandler):
     client: GdsClient
 
+    def _send(self, status: int, content_type: str, data: bytes) -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _proxy(self) -> None:
+        path = self.path
+        if path in ("/console", "/console/"):
+            path = "/"
+        elif path.startswith("/console/"):
+            path = path[len("/console") :]
+        length = int(self.headers.get("Content-Length", "0"))
+        body = self.rfile.read(length) if length else None
+        headers = {"Content-Type": self.headers.get("Content-Type", "application/json")}
+        request = Request(self.client.base_url + path, data=body, headers=headers, method=self.command)
+        try:
+            response = urlopen(request, timeout=5)
+        except HTTPError as error:
+            response = error
+        except OSError:
+            self._send(502, "text/plain; charset=utf-8", b"GDS is not running")
+            return
+        with response:
+            data = response.read()
+            content_type = response.headers.get("Content-Type", "application/octet-stream")
+            if content_type.startswith("text/html"):
+                data = style_console_html(data)
+            self._send(response.status, content_type, data)
+
     def do_GET(self) -> None:
         path = urlparse(self.path).path
         if path == "/api/state":
             data = json.dumps(self.client.snapshot()).encode("utf-8")
             content_type = "application/json; charset=utf-8"
-        elif path in ("/", "/index.html", "/app.js", "/style.css"):
+        elif path in ("/", "/index.html", "/app.js", "/style.css", "/favicon.svg", "/console-theme.css"):
             filename = "index.html" if path == "/" else path.lstrip("/")
             data = (ROOT / filename).read_bytes()
             content_type = {
                 "index.html": "text/html; charset=utf-8",
                 "app.js": "text/javascript; charset=utf-8",
                 "style.css": "text/css; charset=utf-8",
+                "favicon.svg": "image/svg+xml",
+                "console-theme.css": "text/css; charset=utf-8",
             }[filename]
         else:
-            self.send_error(404)
+            self._proxy()
             return
-        self.send_response(200)
-        self.send_header("Content-Type", content_type)
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
+        self._send(200, content_type, data)
+
+    def do_PUT(self) -> None:
+        self._proxy()
+
+    def do_POST(self) -> None:
+        self._proxy()
+
+    def do_DELETE(self) -> None:
+        self._proxy()
 
 
 def main() -> None:
