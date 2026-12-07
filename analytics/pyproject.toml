@@ -15,6 +15,9 @@ minisat-analytics = "minisat_analytics.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+minisat_analytics = ["data/scenarios/*.json"]
+
 [tool.ruff]
 target-version = "py39"
 line-length = 100
@@ -27,7 +30,7 @@ python_version = "3.9"
 strict = true
 ignore_missing_imports = true
 follow_imports = "skip"
-files = ["src", "tests", "../scripts/run_scenario.py"]
+files = ["src", "tests", "main.py", "../scripts/run_scenario.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,0 +1,1 @@
+{"duration":160,"expected_final_mode":"NOMINAL","faults":[{"type":"SOLAR_DEGRADATION","magnitude":0.9,"start_time":40,"duration":20,"expected_detection_window":8}]}

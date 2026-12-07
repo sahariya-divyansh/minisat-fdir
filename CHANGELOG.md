@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- Vercel Services configuration for the static preview and a read-only
+  synthetic analytics API.
 - Wispr Flow-inspired fixed palette for the mission view and local GDS console,
   a real dashboard screenshot, and a static Vercel preview build.
 

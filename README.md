@@ -111,7 +111,9 @@ The screenshots of Commanding, Events, Channels, and Advanced are **F Prime's st
 
 ## Deploy the public preview
 
-Import this repository into Vercel with the repository root as the project root. The checked-in `vercel.json` builds a zero-dependency static site in `dashboard/dist`; `make site-build` reproduces that output locally. The public site shows the project overview and a labeled, deterministic synthetic scenario plot. It does **not** claim a live spacecraft connection or expose the GDS engineering console. Run `make run` locally for real-time simulation telemetry and commands. No Vercel deployment has been performed for this README.
+Import this repository into Vercel with the repository root as the project root. The checked-in `vercel.json` defines a static `app` service at `/` and a Python `analytics` service at `/api/analytics/*`. `make site-build` reproduces the static output locally. The analytics API serves only labeled, deterministic synthetic results; it does **not** expose the GDS engineering console or claim a live spacecraft connection. Run `make run` locally for real-time simulation telemetry and commands. The Vercel services deployment has not been verified. See [service details](docs/dashboard.md#vercel-services-preview).
+
+After deployment, open the site root for the preview, then open `/api/analytics/scenarios` to check the API. `/api/analytics/evaluate?scenario=combined_fault` returns a synthetic results table. The Vercel project needs no environment variables for this configuration.
 
 ## Battery-drain demo
 

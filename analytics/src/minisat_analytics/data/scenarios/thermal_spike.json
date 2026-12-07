@@ -1,0 +1,1 @@
+{"duration":160,"expected_final_mode":"NOMINAL","faults":[{"type":"THERMAL_SPIKE","magnitude":1000.0,"start_time":40,"duration":8,"expected_detection_window":8}]}

@@ -35,15 +35,29 @@ telemetry quality, or authenticate remote users. A future public deployment
 would require a separately hosted, secured telemetry relay; the local GDS and
 native F Prime deployment are long-running processes.
 
-## Static Vercel preview
+## Vercel services preview
 
-The repository root contains `vercel.json` with `framework: null`, a shell-only
-build command, and `dashboard/dist` as its output directory. `make site-build`
-copies only the HTML, CSS, JavaScript, favicon, and curated `combined_fault.png` figure.
-The generated HTML marks itself as a hosted preview, so it never attempts to
-fetch local GDS telemetry or show invented live values. The hosted page labels
-the plot as simulated data, omits live status cards, and links to the source
-instead of a nonfunctional console. The public site can be deployed on Vercel's
-static hosting without a C++ build, Python environment, persistent process,
-environment variables, or paid service. Live telemetry and the engineering
-console require `make run` locally; no remote command interface is deployed.
+The root `vercel.json` defines two services. `app` builds the static preview in
+`dashboard/dist` with a shell-only command. `analytics` runs a read-only Python
+WSGI API at `/api/analytics/scenarios` and
+`/api/analytics/evaluate?scenario=combined_fault`. The API returns a Markdown
+results table in JSON, labeled as deterministic synthetic data. It includes
+copies of the six scenario definitions because Vercel builds the `analytics`
+directory independently; a test checks they match the canonical `scenarios/` files.
+
+Both services have public paths: `/api/analytics/*` routes to `analytics`, and
+all other paths route to `app`. There are no service bindings: neither service
+calls the other from server-side code. Browser requests must use the public API
+path, since bindings are injected into server-side functions only. Vercel's
+current Services docs recommend `vercel dev --local` from the repository root
+to exercise both services. The installed CLI (50.22.1) does not recognize
+`--local`, so this end-to-end check requires an updated CLI.
+
+`make site-build` copies only the HTML, CSS, JavaScript, favicon, and curated
+`combined_fault.png` figure. The generated HTML marks itself as a hosted
+preview, so it never fetches local GDS telemetry or shows invented live values.
+The hosted page labels the plot as simulated data, omits live status cards, and
+links to the source instead of a nonfunctional console. Live telemetry and the
+engineering console require `make run` locally; no remote command interface is
+deployed. The Vercel analytics service installs only its pinned evaluation
+dependencies; plotting stays in the local CLI package.

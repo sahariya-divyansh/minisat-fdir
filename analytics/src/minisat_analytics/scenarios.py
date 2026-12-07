@@ -25,7 +25,11 @@ class Scenario:
 
 
 def scenario_dir() -> Path:
-    return Path(__file__).resolve().parents[3] / "scenarios"
+    repository_scenarios = Path(__file__).resolve().parents[3] / "scenarios"
+    if repository_scenarios.is_dir():
+        return repository_scenarios
+    # The packaged copy keeps scenarios available in an independently built service.
+    return Path(__file__).resolve().parent / "data" / "scenarios"
 
 
 def list_scenarios() -> list[str]:
