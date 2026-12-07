@@ -1,0 +1,1 @@
+"""Local MiniSat mission dashboard."""
