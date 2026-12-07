@@ -5,14 +5,24 @@
 namespace MiniSatFdir {
 namespace {
 U32 advance(U32 count, bool condition, U32 limit) {
-    if (!condition) return 0;
+    if (!condition)
+        return 0;
     return count < limit ? count + 1 : limit;
 }
-}
+}  // namespace
 ModeManager::ModeManager(const char* const name) : ModeManagerComponentBase(name) {}
-void ModeManager::powerState_handler(FwIndexType, F64 soc) { m_soc = soc; m_havePower = true; }
-void ModeManager::thermalState_handler(FwIndexType, F64 temp) { m_temp = temp; m_haveTemp = true; }
-void ModeManager::attitudeState_handler(FwIndexType, F64 rate) { m_rate = rate; m_haveRate = true; }
+void ModeManager::powerState_handler(FwIndexType, F64 soc) {
+    m_soc = soc;
+    m_havePower = true;
+}
+void ModeManager::thermalState_handler(FwIndexType, F64 temp) {
+    m_temp = temp;
+    m_haveTemp = true;
+}
+void ModeManager::attitudeState_handler(FwIndexType, F64 rate) {
+    m_rate = rate;
+    m_haveRate = true;
+}
 void ModeManager::updateFault(U32 bit, bool active) {
     const bool wasActive = (m_faultMask & bit) != 0;
     if (active && !wasActive) {
@@ -24,14 +34,17 @@ void ModeManager::updateFault(U32 bit, bool active) {
         this->log_ACTIVITY_HI_FaultCleared(bit);
     }
 }
-bool ModeManager::recoveryReady() const { return m_faultMask == 0 && m_havePower; }
+bool ModeManager::recoveryReady() const {
+    return m_faultMask == 0 && m_havePower;
+}
 void ModeManager::tick_handler(FwIndexType, U32) {
     Fw::ParamValid valid;
     const U32 n = std::max<U32>(1, this->paramGet_FaultSamples(valid));
     const U32 m = std::max<U32>(1, this->paramGet_RecoverySamples(valid));
     const bool low = m_havePower && std::isfinite(m_soc) && m_soc < this->paramGet_LowThreshold(valid);
     const bool critical = m_havePower && std::isfinite(m_soc) && m_soc < this->paramGet_CriticalThreshold(valid);
-    const bool tempFault = m_haveTemp && (!std::isfinite(m_temp) || m_temp < this->paramGet_TempMin(valid) || m_temp > this->paramGet_TempMax(valid));
+    const bool tempFault = m_haveTemp && (!std::isfinite(m_temp) || m_temp < this->paramGet_TempMin(valid) ||
+                                          m_temp > this->paramGet_TempMax(valid));
     const bool rateFault = m_haveRate && (!std::isfinite(m_rate) || m_rate > this->paramGet_RateLimit(valid));
     m_lowCount = advance(m_lowCount, low, n);
     m_criticalCount = advance(m_criticalCount, critical, n);
@@ -44,7 +57,8 @@ void ModeManager::tick_handler(FwIndexType, U32) {
     const bool healthy = recoveryReady() && m_soc > this->paramGet_RecoveryThreshold(valid);
     m_recoveryCount = advance(m_recoveryCount, healthy, m);
     const bool firstTick = !m_started;
-    if (firstTick) m_started = true;
+    if (firstTick)
+        m_started = true;
     if (m_faultMask & (2 | 4 | 8)) {
         m_pendingReason = m_faultMask & (2 | 4 | 8);
         modeMachine_sendSignal_criticalFault();
@@ -64,9 +78,13 @@ void ModeManager::tick_handler(FwIndexType, U32) {
     this->tlmWrite_TimeInMode(m_timeInMode);
 }
 void ModeManager::enterMode(Mode next) {
-    if (!m_started) { m_mode = next; return; }
+    if (!m_started) {
+        m_mode = next;
+        return;
+    }
     const Mode previous = m_mode;
-    if (previous == next) return;
+    if (previous == next)
+        return;
     m_mode = next;
     m_timeInMode = 0;
     m_recoveryCount = 0;
@@ -87,21 +105,27 @@ void ModeManager::MiniSatFdir_ModeMachine_action_enteredNominal(SmId, MiniSatFdi
 }
 void ModeManager::MiniSatFdir_ModeMachine_action_enteredLow(SmId, MiniSatFdir_ModeMachine::Signal) {
     enterMode(Mode::LOW_POWER);
-    if (this->isConnected_setLoad_OutputPort(0)) this->setLoad_out(0, 0, false);
+    if (this->isConnected_setLoad_OutputPort(0))
+        this->setLoad_out(0, 0, false);
 }
 void ModeManager::MiniSatFdir_ModeMachine_action_enteredSafe(SmId, MiniSatFdir_ModeMachine::Signal) {
     enterMode(Mode::SAFE);
-    if (this->isConnected_shedLoads_OutputPort(0)) this->shedLoads_out(0);
+    if (this->isConnected_shedLoads_OutputPort(0))
+        this->shedLoads_out(0);
 }
 void ModeManager::clearFaultState() {
-    updateFault(1, false); updateFault(2, false); updateFault(4, false); updateFault(8, false);
+    updateFault(1, false);
+    updateFault(2, false);
+    updateFault(4, false);
+    updateFault(8, false);
     m_lowCount = m_criticalCount = m_tempCount = m_rateCount = m_recoveryCount = 0;
 }
 void ModeManager::SET_MODE_cmdHandler(FwOpcodeType opCode, U32 cmdSeq, U32 target) {
     Fw::ParamValid valid;
     const bool healthy = recoveryReady() && m_soc > this->paramGet_RecoveryThreshold(valid);
     const bool validNominal = target == 1 && healthy && m_mode != Mode::NOMINAL && m_mode != Mode::BOOT;
-    const bool validLow = target == 2 && m_mode != Mode::LOW_POWER && m_mode != Mode::BOOT && (m_faultMask & (2 | 4 | 8)) == 0;
+    const bool validLow =
+        target == 2 && m_mode != Mode::LOW_POWER && m_mode != Mode::BOOT && (m_faultMask & (2 | 4 | 8)) == 0;
     const bool validSafe = target == 3 && m_mode != Mode::SAFE;
     if (!(validNominal || validLow || validSafe)) {
         this->log_WARNING_LO_InvalidTransition(m_mode, target);
@@ -109,9 +133,12 @@ void ModeManager::SET_MODE_cmdHandler(FwOpcodeType opCode, U32 cmdSeq, U32 targe
         return;
     }
     m_pendingReason = 100;
-    if (validNominal) modeMachine_sendSignal_forceNominal();
-    if (validLow) modeMachine_sendSignal_forceLow();
-    if (validSafe) modeMachine_sendSignal_forceSafe();
+    if (validNominal)
+        modeMachine_sendSignal_forceNominal();
+    if (validLow)
+        modeMachine_sendSignal_forceLow();
+    if (validSafe)
+        modeMachine_sendSignal_forceSafe();
     this->cmdResponse_out(opCode, cmdSeq, Fw::CmdResponse::OK);
 }
 void ModeManager::CLEAR_FAULTS_cmdHandler(FwOpcodeType opCode, U32 cmdSeq) {
@@ -124,4 +151,4 @@ void ModeManager::RESET_FDIR_cmdHandler(FwOpcodeType opCode, U32 cmdSeq) {
     modeMachine_sendSignal_reset();
     this->cmdResponse_out(opCode, cmdSeq, Fw::CmdResponse::OK);
 }
-}
+}  // namespace MiniSatFdir

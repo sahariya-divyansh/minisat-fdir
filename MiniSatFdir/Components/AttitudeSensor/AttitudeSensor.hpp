@@ -6,6 +6,7 @@ class AttitudeSensor final : public AttitudeSensorComponentBase {
   public:
     explicit AttitudeSensor(const char* const compName);
     ~AttitudeSensor() override = default;
+
   private:
     void tick_handler(FwIndexType portNum, U32 context) override;
     void SET_TUMBLING_cmdHandler(FwOpcodeType opCode, U32 cmdSeq, bool enabled) override;
@@ -18,5 +19,5 @@ class AttitudeSensor final : public AttitudeSensorComponentBase {
     bool m_faultTumbling = false;
     F64 m_faultRate = 0.0;
 };
-}
+}  // namespace MiniSatFdir
 #endif

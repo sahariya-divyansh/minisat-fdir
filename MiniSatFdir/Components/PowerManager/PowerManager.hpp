@@ -6,6 +6,7 @@ class PowerManager final : public PowerManagerComponentBase {
   public:
     explicit PowerManager(const char* const compName);
     ~PowerManager() override = default;
+
   private:
     void tick_handler(FwIndexType portNum, U32 context) override;
     void illumination_handler(FwIndexType portNum, bool inEclipse, F64 sunFactor) override;
@@ -27,5 +28,5 @@ class PowerManager final : public PowerManagerComponentBase {
     F64 m_extraLoad = 0.0;
     F64 m_solarFactor = 1.0;
 };
-}
+}  // namespace MiniSatFdir
 #endif
