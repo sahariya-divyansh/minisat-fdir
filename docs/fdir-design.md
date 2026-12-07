@@ -1,5 +1,9 @@
 # Autonomous FDIR design
 
+The operator-facing [battery-drain demo](demo.md) reproduces the guarded
+LOW_POWER to SAFE to NOMINAL path. [ADR 0002](adr/0002-fpp-mode-machine.md)
+records why the FPP state machine is used.
+
 ModeManager is an active F Prime component with an internal FPP state machine.
 The 1 Hz rate group schedules SimEnvironment, FaultInjector, PowerManager,
 ThermalManager, AttitudeSensor, then ModeManager. Active components queue work;

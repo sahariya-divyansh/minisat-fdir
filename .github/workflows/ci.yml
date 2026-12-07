@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, feat/foundation, feat/analytics]
+    branches: [main, docs/release-v0.1.0]
   pull_request:
 
 permissions:
@@ -23,6 +23,8 @@ jobs:
         run: make setup
       - name: Generate and build MiniSat
         run: make build
+      - name: Component and deployment tests
+        run: make test
   analytics:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -40,3 +42,16 @@ jobs:
         run: make analytics-lint
       - name: Synthetic tests and report
         run: make analytics-test analytics-eval
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          submodules: recursive
+      - name: Check local documentation links
+        run: python3 scripts/check_docs_links.py
+      - name: Check Markdown links with Lychee
+        uses: lycheeverse/lychee-action@8646ba30535128ac92d33dfc9133794bfdd9b411 # v2.8.0
+        with:
+          args: --offline --no-progress README.md docs/*.md docs/adr/*.md MiniSatFdir/Components/*/docs/*.md

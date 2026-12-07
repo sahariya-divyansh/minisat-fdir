@@ -22,5 +22,5 @@ class FaultInjector final : public FaultInjectorComponentBase {
     void publish();
     Fault m_faults[4];
 };
-}
+}  // namespace MiniSatFdir
 #endif

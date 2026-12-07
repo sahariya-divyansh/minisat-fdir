@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-07
+
 ### Added
 
 - Installable ground analytics package with deterministic scenario evaluation,
@@ -23,3 +25,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Make targets and CI for reproducible setup and builds.
 - Architecture sketch, requirements register, framework decision record, and
   contributor and agent conventions.
+- Release documentation, reproducible demo guide, test strategy, contributor
+  templates, citation, and documentation link checks.
+
+[Unreleased]: https://github.com/sahariya-divyansh/minisat-fdir/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/sahariya-divyansh/minisat-fdir/releases/tag/v0.1.0

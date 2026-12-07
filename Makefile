@@ -6,7 +6,7 @@ JOBS ?= 4
 export VIRTUAL_ENV := $(CURDIR)/.venv
 export PATH := $(VIRTUAL_ENV)/bin:$(PATH)
 
-.PHONY: help setup generate build test unit-test run clean analytics-setup analytics-test analytics-lint analytics-eval
+.PHONY: help setup generate build test unit-test run clean format lint analytics-setup analytics-test analytics-lint analytics-eval
 
 help:
 	@printf '%s\n' \
@@ -17,6 +17,8 @@ help:
 	  'unit-test Build and run mission component GTest suites' \
 	  'run       Launch MiniSat with the GDS at http://localhost:5000' \
 	  'clean     Remove deployment build outputs' \
+	  'format    Format project C++ and Python sources' \
+	  'lint      Check C++ formatting, Python lint/types, and local doc links' \
 	  'analytics-setup Install pinned ground analytics dependencies' \
 	  'analytics-test  Run synthetic analytics tests' \
 	  'analytics-lint  Run Ruff and mypy on analytics code' \
@@ -49,6 +51,14 @@ run:
 
 clean:
 	cd MiniSat && fprime-util purge -f
+
+format: analytics-setup
+	find MiniSatFdir/Components -maxdepth 2 \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format -i
+	ruff format analytics/src analytics/tests scripts
+
+lint: analytics-setup analytics-lint
+	find MiniSatFdir/Components -maxdepth 2 \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format --dry-run --Werror
+	python3 scripts/check_docs_links.py
 
 analytics-setup:
 	test -x .venv/bin/python || $(PYTHON) -m venv .venv

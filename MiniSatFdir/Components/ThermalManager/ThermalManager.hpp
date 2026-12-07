@@ -6,6 +6,7 @@ class ThermalManager final : public ThermalManagerComponentBase {
   public:
     explicit ThermalManager(const char* const compName);
     ~ThermalManager() override = default;
+
   private:
     void tick_handler(FwIndexType portNum, U32 context) override;
     void illumination_handler(FwIndexType portNum, bool inEclipse, F64 sunFactor) override;
@@ -20,5 +21,5 @@ class ThermalManager final : public ThermalManagerComponentBase {
     F64 m_load = 0.0;
     F64 m_spike = 0.0;
 };
-}
+}  // namespace MiniSatFdir
 #endif

@@ -44,5 +44,5 @@ class ModeManager : public ModeManagerComponentBase {
     bool m_haveRate = false;
     bool m_started = false;
 };
-}
+}  // namespace MiniSatFdir
 #endif
