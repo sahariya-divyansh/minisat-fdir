@@ -11,10 +11,10 @@ sequenceDiagram
     G->>F: INJECT_FAULT(0, 200 W, indefinite)
     F->>P: powerFault(extra 200 W)
     P-->>M: powerState(SoC) each 1 Hz tick
-    Note over M: SoC <25% for 3 samples
+    Note over M: SoC below 25% for 3 samples
     M->>P: setLoad(payload, false)
     M-->>G: ModeChanged(NOMINAL, LOW_POWER, 1)
-    Note over M: SoC <10% for 3 samples
+    Note over M: SoC below 10% for 3 samples
     M->>P: shedLoads
     M-->>G: ModeChanged(LOW_POWER, SAFE, 2)
     G->>F: CLEAR_FAULT
@@ -23,7 +23,7 @@ sequenceDiagram
     Note over M: SAFE persists below 35% recovery threshold
     G->>F: SET_BATTERY_SOC(40%)
     F->>P: batteryOverride(40%)
-    Note over M: SoC >35%, no active fault for 5 samples
+    Note over M: SoC above 35%, no active fault for 5 samples
     M->>P: setLoad(payload and radio, true)
     M-->>G: ModeChanged(SAFE, NOMINAL, 0)
 ```

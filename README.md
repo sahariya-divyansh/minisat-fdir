@@ -69,19 +69,19 @@ stateDiagram-v2
     [*] --> BOOT
     BOOT --> NOMINAL: first tick without qualified major fault
     BOOT --> SAFE: qualified major fault or SET_MODE(3)
-    NOMINAL --> LOW_POWER: SoC <25% for 3 samples or guarded SET_MODE(2)
+    NOMINAL --> LOW_POWER: SoC below 25% for 3 samples or guarded SET_MODE(2)
     NOMINAL --> SAFE: major fault for 3 samples or SET_MODE(3)
     LOW_POWER --> SAFE: major fault for 3 samples or SET_MODE(3)
-    LOW_POWER --> NOMINAL: SoC >35%, no fault for 5 samples or guarded SET_MODE(1)
-    SAFE --> NOMINAL: SoC >35%, no fault for 5 samples or guarded SET_MODE(1)
+    LOW_POWER --> NOMINAL: SoC above 35%, no fault for 5 samples or guarded SET_MODE(1)
+    SAFE --> NOMINAL: SoC above 35%, no fault for 5 samples or guarded SET_MODE(1)
     SAFE --> LOW_POWER: guarded SET_MODE(2)
     NOMINAL --> BOOT: RESET_FDIR
     LOW_POWER --> BOOT: RESET_FDIR
     SAFE --> BOOT: RESET_FDIR
 ```
 
-A major fault is SoC <10%, battery temperature outside -30..50 °C, or angular
-rate >5 deg/s for 3 consecutive samples. These are the default FPP parameters;
+A major fault is SoC below 10%, battery temperature outside -30..50 °C, or angular
+rate above 5 deg/s for 3 consecutive samples. These are the default FPP parameters;
 ground overrides have guards. See the [full transition table](docs/fdir-design.md).
 
 ## Quick start
@@ -110,10 +110,10 @@ sequenceDiagram
     G->>F: INJECT_FAULT(0, 200 W, indefinite)
     F->>P: powerFault(extra 200 W)
     P-->>M: powerState(SoC) each 1 Hz tick
-    Note over M: SoC <25% for 3 samples
+    Note over M: SoC below 25% for 3 samples
     M->>P: setLoad(payload, false)
     M-->>G: ModeChanged(NOMINAL, LOW_POWER, 1)
-    Note over M: SoC <10% for 3 samples
+    Note over M: SoC below 10% for 3 samples
     M->>P: shedLoads
     M-->>G: ModeChanged(LOW_POWER, SAFE, 2)
     G->>F: CLEAR_FAULT
@@ -122,7 +122,7 @@ sequenceDiagram
     Note over M: SAFE persists below 35% recovery threshold
     G->>F: SET_BATTERY_SOC(40%)
     F->>P: batteryOverride(40%)
-    Note over M: SoC >35%, no active fault for 5 samples
+    Note over M: SoC above 35%, no active fault for 5 samples
     M->>P: setLoad(payload and radio, true)
     M-->>G: ModeChanged(SAFE, NOMINAL, 0)
 ```

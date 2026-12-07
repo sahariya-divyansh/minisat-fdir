@@ -108,8 +108,12 @@ def plot_detection_delays(
             candidates = alarm_times[
                 (alarm_times >= fault.start_time) & (alarm_times <= deadline)
             ]
-            delays[name].append(float(candidates[0] - fault.start_time) if len(candidates) else None)
-    observed = [delay for per_detector in delays.values() for delay in per_detector if delay is not None]
+            delays[name].append(
+                float(candidates[0] - fault.start_time) if len(candidates) else None
+            )
+    observed = [
+        delay for per_detector in delays.values() for delay in per_detector if delay is not None
+    ]
     top = max([1.0, *observed]) + 1.0
     for detector_index, name in enumerate(detections):
         positions = x + (detector_index - 1) * width
