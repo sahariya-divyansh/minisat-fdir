@@ -39,6 +39,7 @@ flowchart LR
     Disp --> Inject & Mode
     GDS --> Analytics["ground analytics capture"]
     GDS -->|read-only HTTP history| Dashboard["local mission dashboard :8000"]
+    Dashboard -->|local console command proxy| GDS
 ```
 
 The direct mission port edges and 1 Hz members above come from

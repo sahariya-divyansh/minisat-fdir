@@ -9,6 +9,13 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- Wispr Flow-inspired fixed palette for the mission view and local GDS console,
+  a real dashboard screenshot, and a static Vercel preview build.
+
+### Fixed
+
+- Stop local GDS and dashboard process groups together on Ctrl+C so later
+  integration runs start with a fresh satellite.
 - Local, read-only mission dashboard with plain-language status, battery trend,
   mission event list, fixed light theme, and live GDS telemetry adapter.
 - Topology-derived README diagrams, reproducible simulated analytics plots,

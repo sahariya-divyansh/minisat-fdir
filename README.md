@@ -15,6 +15,7 @@
 - [Highlights](#highlights)
 - [FDIR modes](#fdir-modes)
 - [Quick start](#quick-start)
+- [Deploy the public preview](#deploy-the-public-preview)
 - [Simple mission dashboard](#simple-mission-dashboard)
 - [Battery-drain demo](#battery-drain-demo)
 - [Results](#results)
@@ -61,7 +62,7 @@ the [architecture notes](docs/architecture.md) explain the ground link.
 - `PowerManager`, `ThermalManager`, and `AttitudeSensor` publish typed state to `ModeManager`.
 - `ModeManager` debounces faults, sheds payload and radio loads, and uses recovery hysteresis.
 - `FaultInjector` provides four command-driven test faults; the GDS integration test exercises the recovery loop.
-- `minisat-analytics` evaluates three ground detectors on seeded scenarios; 22 component GTests, 2 deployment tests, and 11 Python tests cover this branch.
+- `minisat-analytics` evaluates three ground detectors on seeded scenarios; 22 component GTests, 2 deployment tests, 11 analytics tests, and 4 dashboard adapter tests cover the project.
 
 ## FDIR modes
 
@@ -98,11 +99,19 @@ make test
 make run
 ```
 
-`make test` runs six component GTest suites, the dashboard adapter tests, and two deployment GDS integration tests. `make run` starts MiniSat, GDS, and the simple dashboard until Ctrl+C. Open <http://localhost:8000> for the mission view or <http://localhost:5000> for F Prime's engineering console. [Development notes](docs/development.md) cover tool versions and extra targets.
+`make test` runs six component GTest suites, the dashboard adapter tests, and two deployment GDS integration tests. `make run` starts MiniSat, GDS, and the simple dashboard until Ctrl+C. Open <http://localhost:8000> for the mission view or <http://localhost:8000/console> for the matching local engineering console. [Development notes](docs/development.md) cover tool versions and extra targets.
 
 ## Simple mission dashboard
 
-The screenshots of Commanding, Events, Channels, and Advanced are **F Prime's stock GDS**. It is the engineering interface used by this project, with many framework controls that a first-time viewer does not need. The project dashboard at <http://localhost:8000> presents live mode, battery, sunlight, temperature, energy use, and mission events in plain language. It uses a fixed light palette inspired by Wispr Flow and has no theme switch. Values appear only when real MiniSat telemetry arrives; it shows a waiting state otherwise. The GDS remains available for advanced commands. [Dashboard details](docs/dashboard.md) explain its data source and limits.
+The screenshots of Commanding, Events, Channels, and Advanced are **F Prime's stock GDS**. It is the engineering interface used by this project, with many framework controls that a first-time viewer does not need. The project dashboard at <http://localhost:8000> presents live mode, battery, sunlight, temperature, energy use, and mission events in plain language. It uses a fixed cream, deep-green, and lavender palette inspired by Wispr Flow, with no globe illustration or theme switch. Values appear only when real MiniSat telemetry arrives. The engineering console at <http://localhost:8000/console> uses the same palette and hides the theme toggle without editing F Prime. [Dashboard details](docs/dashboard.md) explain its data source and limits.
+
+![Actual MiniSat mission dashboard running locally with NOMINAL mode and live simulated telemetry](docs/img/dashboard-home.png)
+
+*Actual local `make run` capture. The satellite and telemetry are simulated; this is not a flight screenshot.*
+
+## Deploy the public preview
+
+Import this repository into Vercel with the repository root as the project root. The checked-in `vercel.json` builds a zero-dependency static site in `dashboard/dist`; `make site-build` reproduces that output locally. The public site shows the project overview and a labeled, deterministic synthetic scenario plot. It does **not** claim a live spacecraft connection or expose the GDS engineering console. Run `make run` locally for real-time simulation telemetry and commands. No Vercel deployment has been performed for this README.
 
 ## Battery-drain demo
 
@@ -138,7 +147,7 @@ determines when SoC crosses each threshold; the SoC setters are test-only.
 <details>
 <summary>Exact GDS commands and expected telemetry</summary>
 
-After `make run` starts, open <http://localhost:5000> and wait for `MiniSat.modeManager.CurrentMode = NOMINAL`. In a second Linux/WSL terminal:
+After `make run` starts, open the styled console at <http://localhost:8000/console> and wait for `MiniSat.modeManager.CurrentMode = NOMINAL`. In a second Linux/WSL terminal:
 
 ```sh
 cd minisat-fdir

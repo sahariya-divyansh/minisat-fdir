@@ -36,7 +36,7 @@ recovery setters are test-only. The diagram follows
 
 This is a software simulation. Commands below target the running MiniSat deployment; `FaultInjector` is a test facility. Linux or WSL2 and a completed [quick start](../README.md#quick-start) are required.
 
-1. In terminal A, run `make run` from the repository root and open <http://localhost:5000>. Wait for `MiniSat.modeManager.CurrentMode = NOMINAL`.
+1. In terminal A, run `make run` from the repository root and open the styled engineering console at <http://localhost:8000/console>. Wait for `MiniSat.modeManager.CurrentMode = NOMINAL`.
 2. In terminal B, enter the checkout and activate its environment:
 
    ```sh

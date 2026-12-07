@@ -4,24 +4,29 @@ The screenshots showing Commanding, Events, Channels, and Advanced are from
 F Prime's stock Ground Data System (GDS). MiniSat uses that console for
 engineering commands and detailed telemetry. The separate mission dashboard
 is a simpler local view for demonstrations. Run `make build`, then `make run`
-and open <http://localhost:8000>. The GDS stays at <http://localhost:5000>.
+and open <http://localhost:8000>. The matching local engineering console is
+at <http://localhost:8000/console>; the unmodified GDS remains at
+<http://localhost:5000>.
 
 The dashboard reads the installed F Prime GDS v4.4 HTTP `/session`,
 `/dictionary/channels`, `/dictionary/events`, `/channels`, and `/events`
 endpoints. These routes and their session format were checked against the
 installed `fprime_gds/flask` package. It maps dictionary IDs to the actual
-MiniSat channel and event names. It binds only to `127.0.0.1`, makes no
-commands, and does not edit the framework. The UI shows no sample values when
+MiniSat channel and event names. It binds only to `127.0.0.1`; the mission view
+makes no commands, while `/console` forwards GDS command requests. Neither
+route edits the framework. The UI shows no sample values when
 telemetry is absent or older than five seconds. Its battery graph contains at
 most 120 readings received by this dashboard process; reloading the page
 does not reset the process history.
 Activity times in the dashboard are local receipt times, not spacecraft event
 timestamps.
 
-The fixed light theme takes visual cues from Wispr Flow's spacious editorial
-layout, warm paper background, and purple accents. It uses no Wispr assets or
-logos. There is no theme switch. The F Prime GDS still has its own theme
-control because it is upstream software.
+The fixed light theme takes visual cues from the supplied Wispr Flow reference:
+cream background, deep-green banner, lavender actions, and editorial serif
+headings. It uses no Wispr assets or logos. The dashboard has no globe
+illustration or theme switch. The local `/console` route proxies the installed
+GDS and injects a small palette stylesheet while omitting its dark-mode script.
+The GDS at port 5000 remains unmodified, including its original theme control.
 
 This is a local demo view, not an operations console. It has no fault-injection
 buttons: use the GDS or [documented CLI commands](demo.md) for the test-only
@@ -29,3 +34,16 @@ fault facility. The dashboard does not model communication delay, validate
 telemetry quality, or authenticate remote users. A future public deployment
 would require a separately hosted, secured telemetry relay; the local GDS and
 native F Prime deployment are long-running processes.
+
+## Static Vercel preview
+
+The repository root contains `vercel.json` with `framework: null`, a shell-only
+build command, and `dashboard/dist` as its output directory. `make site-build`
+copies only the HTML, CSS, JavaScript, favicon, and curated `combined_fault.png` figure.
+The generated HTML marks itself as a hosted preview, so it never attempts to
+fetch local GDS telemetry or show invented live values. The hosted page labels
+the plot as simulated data, omits live status cards, and links to the source
+instead of a nonfunctional console. The public site can be deployed on Vercel's
+static hosting without a C++ build, Python environment, persistent process,
+environment variables, or paid service. Live telemetry and the engineering
+console require `make run` locally; no remote command interface is deployed.

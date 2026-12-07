@@ -1,7 +1,11 @@
 # GDS screenshots to capture manually
 
+`dashboard-home.png` is an actual headless Chrome capture of the local mission
+dashboard during `make run`, with live simulated MiniSat telemetry. It is used
+in the README. The GDS fault-sequence captures below are still manual work.
+
 These files are intentionally absent. Capture them from your own `make run`
-session in the F Prime GDS at <http://localhost:5000>. Use the
+session in the locally styled F Prime GDS at <http://localhost:8000/console>. Use the
 [battery-drain demo](../demo.md); show the GDS time and channel/event names in
 each crop. Do not use synthetic plot images as substitutes.
 

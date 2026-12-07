@@ -61,6 +61,8 @@ fprime-util purge -f          # Remove native build caches and artifacts
 `make run` also starts the [local mission dashboard](dashboard.md) on
 <http://localhost:8000>; the standard GDS remains at <http://localhost:5000>.
 The dashboard uses Python's standard library and needs no separate setup.
+The runner stops both local process groups on Ctrl+C so later integration
+tests start with a fresh simulator.
 
 `make generate` configures a cache if one does not exist. `make build` invokes
 generation first and then performs an incremental build. Use `make clean` before
