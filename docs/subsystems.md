@@ -1,7 +1,7 @@
 # Simulated subsystems
 
-These component libraries are built and tested independently of the MiniSat
-deployment. A future topology change will instantiate and connect them. At a
+These component libraries are built and tested independently and are also
+connected in the MiniSat deployment. At a
 1 Hz scheduler rate, each default tick represents 60 simulated seconds.
 
 | Component | Input and output behavior | Telemetry and events | Detailed design |
@@ -13,3 +13,5 @@ deployment. A future topology change will instantiate and connect them. At a
 
 The models are deterministic by default and intended for fault handling demos,
 not spacecraft performance prediction. The SDDs list every parameter and unit.
+The injected battery drain changes electrical load but is excluded from the
+thermal `heat` port because the test load is modeled outside the enclosure.

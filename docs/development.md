@@ -71,17 +71,28 @@ middleware (50050) bind to loopback. Stop other GDS sessions before testing.
 
 ## Test scope
 
-`make test` builds MiniSat and runs a deployment integration test. It starts the
-real GDS and application, checks HTTP startup, sends
-`CdhCore.cmdDisp.CMD_NO_OP`, and checks dispatch/completion events using the
-installed GDS test API. It
-shuts the GDS down afterward. Logs are ignored under `MiniSat/logs/`.
+`make test` builds MiniSat and runs two deployment integration tests. They start
+the real GDS and application, check the baseline no-op command round trip,
+then inject faults and check FDIR telemetry and events through the installed
+GDS test API. The fixture shuts GDS down afterward. Logs are ignored under
+`MiniSat/logs/`.
 
-Four mission component GTest suites cover the simulated environment, power,
-thermal, and attitude models. `make test` generates the unit-test cache if
-needed, builds and checks each component, then runs the deployment integration
-test. Framework and autocoder unit tests remain disabled in `settings.ini`;
+Six mission component GTest suites cover the environment, power, thermal,
+attitude, ModeManager, and FaultInjector. `make test` generates the unit-test
+cache if needed, builds and runs each component's generated GTest executable,
+then runs deployment integration tests. Framework and autocoder unit tests
+remain disabled in `settings.ini`;
 this project does not claim to requalify upstream F Prime.
+
+The ground analytics package has separate targets and a separate CI job:
+
+```sh
+make analytics-setup
+make analytics-lint analytics-test analytics-eval
+```
+
+`analytics-test` uses seeded synthetic traces and needs no native build or GDS.
+The optional live GDS capture path is described in [analytics.md](analytics.md).
 
 ## Sources
 

@@ -70,10 +70,13 @@ Testing/
 build-artifacts-*/
 build-fprime-automatic-*/
 .venv/
+.analytics-venv/
 __pycache__/
 *.py[cod]
+*.egg-info/
 logs/
 .pytest_cache/
+analytics/reports/
 
 # Editors and operating systems
 .vscode/

@@ -1,9 +1,8 @@
 # Requirements
 
 The first mission component requirements are below. Each ID links to its
-component implementation and F Prime GTest method. The tests exercise the
-model before deployment wiring; the 1 Hz reporting rate requires a 1 Hz
-topology scheduler when integrated.
+component implementation and F Prime GTest method. The full deployment uses a
+1 Hz topology scheduler for mission sampling.
 
 | ID | Requirement | Verification method |
 | --- | --- | --- |
@@ -17,3 +16,6 @@ topology scheduler when integrated.
 | MSAT-FDIR-003 | Recover to NOMINAL only above 35% SoC with no active fault for five consecutive samples. | ModeManager GTest: criticalAndRecovery; GDS recovery integration |
 | MSAT-FDIR-004 | Reject invalid ground mode transitions and report the rejection without terminating the deployment. | ModeManager GTest: commandsAndReset, transitionRowsAndClear |
 | MSAT-FDIR-005 | Test fault injections shall apply the requested magnitude, expire after a nonzero tick duration, and clear on command. | FaultInjector GTest: injectAndExpire, clearAndReject; GDS fault integration |
+| MSAT-GND-001 | Ground analytics shall normalize captured GDS telemetry to timestamp, channel, and value rows. | analytics pytest: test_gds_jsonl_normalization |
+| MSAT-GND-002 | A seeded scenario generator shall reproduce nominal and injected-fault telemetry without the flight build. | analytics pytest: test_scenarios_and_seeded_data, test_each_fault_detected_in_window |
+| MSAT-GND-003 | The evaluation shall report event-window precision, recall, delay, and ground versus onboard reaction delay. | analytics pytest: test_each_fault_detected_in_window, test_ground_and_onboard_delay_are_not_conflated; `make analytics-eval` |
