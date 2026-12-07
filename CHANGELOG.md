@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- Local, read-only mission dashboard with plain-language status, battery trend,
+  mission event list, fixed light theme, and live GDS telemetry adapter.
 - Topology-derived README diagrams, reproducible simulated analytics plots,
   a scripted social preview, and manual GDS screenshot instructions.
 - README image validation in local lint and CI.
